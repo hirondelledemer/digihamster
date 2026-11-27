@@ -1,0 +1,24 @@
+import { type NodeViewProps, NodeViewWrapper } from "@tiptap/react";
+import { IconClock } from "@tabler/icons-react";
+import { useTimeSpaceById } from "@/utils/hooks/use-time-spaces/selectors";
+
+export const TimeSpaceChip: React.FC<NodeViewProps> = ({ node }) => {
+  const { id, label } = node.attrs;
+  const timeSpace = useTimeSpaceById(Number(id));
+
+  return (
+    <NodeViewWrapper
+      as="span"
+      data-mention-id={id}
+      className="text-xs flex items-center gap-1"
+      style={
+        !!timeSpace
+          ? { color: timeSpace.color, borderColor: timeSpace.color }
+          : undefined
+      }
+    >
+      <IconClock size={16} />
+      <span>{label ?? id}</span>
+    </NodeViewWrapper>
+  );
+};

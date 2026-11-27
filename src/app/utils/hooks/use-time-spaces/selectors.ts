@@ -16,7 +16,7 @@ import { useTimeSpacesState } from "./state-context";
  */
 export const isTimeSpaceActive = (
   timeSpace: ITimeSpace,
-  date: Date
+  date: Date,
 ): boolean => {
   switch (timeSpace.kind) {
     case TimeSpaceKind.DateRange: {
@@ -47,6 +47,18 @@ export const useActiveTimeSpaces = (date: Date): ITimeSpace[] => {
 
           return a.title.localeCompare(b.title);
         }),
-    [data, date]
+    [data, date],
   );
+};
+
+export const useTimeSpaceById = (
+  id: number | null | undefined,
+): ITimeSpace | null => {
+  const { data } = useTimeSpacesState();
+
+  if (id === null || id === undefined) {
+    return null;
+  }
+
+  return data.find((timeSpace) => timeSpace.id === id) ?? null;
 };

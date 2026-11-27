@@ -6,4 +6,5 @@ export const MENTION_KEYS = {
   habit: "habitMention",
   attachment: "attachmentMention",
   param: "paramsMention",
+  timeSpace: "timeMention",
 } as const;
