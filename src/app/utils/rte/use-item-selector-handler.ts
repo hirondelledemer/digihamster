@@ -3,12 +3,12 @@ import { useEffect, useImperativeHandle, useState } from "react";
 
 export const useItemSelectorHandler = ({
   items,
-  command,
+  selectItem,
   query,
   ref,
 }: {
   items: { id: number; label: string }[];
-  command: (props: { id: string; label: string }) => void;
+  selectItem: (index: number) => void;
   query: string;
   ref: React.ForwardedRef<unknown>;
 }) => {
@@ -17,14 +17,6 @@ export const useItemSelectorHandler = ({
   useEffect(() => {
     setSelectedIndex(0);
   }, [query]);
-
-  const selectItem = (index: number) => {
-    const item = items[index];
-    command({
-      id: `${item.id}`,
-      label: item.label,
-    });
-  };
 
   const upHandler = () => {
     setSelectedIndex((selectedIndex + items.length - 1) % items.length);
@@ -59,5 +51,5 @@ export const useItemSelectorHandler = ({
     },
   }));
 
-  return { selectedIndex, selectItem };
+  return { selectedIndex };
 };

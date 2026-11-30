@@ -2,6 +2,7 @@ import { FC } from "react";
 import {
   Icon24Hours,
   IconCalendar,
+  IconClock,
   IconFeather,
   IconFolder,
   IconManFilled,
@@ -27,6 +28,7 @@ const ICONS: {
   // same glyph the /a mention chip uses, so a file reads the same in the
   // editor and in the hint row
   [RelationshipEntityType.Attachment]: IconPaperclip,
+  [RelationshipEntityType.TimeSpace]: IconClock,
 };
 
 export interface EntityTypeIconProps {

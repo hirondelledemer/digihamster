@@ -22,6 +22,7 @@ export const EDGES: Partial<
   [RelationshipEntityType.Task]: {
     [RelationshipEntityType.Task]: RelationshipType.Blocks,
     [RelationshipEntityType.Location]: RelationshipType.At,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.At,
     [RelationshipEntityType.Person]: RelationshipType.Includes,
     [RelationshipEntityType.Attachment]: RelationshipType.Contains,
   },
@@ -30,6 +31,7 @@ export const EDGES: Partial<
     [RelationshipEntityType.Task]: RelationshipType.Contains,
     [RelationshipEntityType.Habit]: RelationshipType.OccurrenceOf,
     [RelationshipEntityType.Location]: RelationshipType.At,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.At,
     [RelationshipEntityType.Person]: RelationshipType.Includes,
     [RelationshipEntityType.Attachment]: RelationshipType.Contains,
   },
@@ -37,11 +39,13 @@ export const EDGES: Partial<
     [RelationshipEntityType.Project]: RelationshipType.Blocks,
     [RelationshipEntityType.Habit]: RelationshipType.Contains,
     [RelationshipEntityType.Location]: RelationshipType.At,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.At,
     [RelationshipEntityType.Person]: RelationshipType.Includes,
     [RelationshipEntityType.Attachment]: RelationshipType.Contains,
   },
   [RelationshipEntityType.Habit]: {
     [RelationshipEntityType.Location]: RelationshipType.At,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.At,
     [RelationshipEntityType.Person]: RelationshipType.Includes,
   },
   [RelationshipEntityType.Journal]: {
@@ -50,6 +54,7 @@ export const EDGES: Partial<
     [RelationshipEntityType.Event]: RelationshipType.During,
     [RelationshipEntityType.Habit]: RelationshipType.During,
     [RelationshipEntityType.Location]: RelationshipType.At,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.At,
     [RelationshipEntityType.Person]: RelationshipType.Includes,
     [RelationshipEntityType.Attachment]: RelationshipType.Contains,
   },
@@ -61,6 +66,7 @@ export const EDGES: Partial<
     [RelationshipEntityType.Habit]: RelationshipType.Annotates,
     [RelationshipEntityType.Person]: RelationshipType.Annotates,
     [RelationshipEntityType.Location]: RelationshipType.Annotates,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.Annotates,
     // not `annotates` like the rest of the row: a note is *about* the things
     // above it, but a file is part of the note itself
     [RelationshipEntityType.Attachment]: RelationshipType.Contains,
@@ -68,9 +74,11 @@ export const EDGES: Partial<
   [RelationshipEntityType.Person]: {
     [RelationshipEntityType.Person]: RelationshipType.Related,
     [RelationshipEntityType.Location]: RelationshipType.At,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.At,
   },
   [RelationshipEntityType.Location]: {
     [RelationshipEntityType.Location]: RelationshipType.Near,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.Near,
   },
 };
 
@@ -136,6 +144,7 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
     secondary: [
       RelationshipEntityType.Person,
       RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
       // added: the event this task is part of
       RelationshipEntityType.Event,
       RelationshipEntityType.Attachment,
@@ -156,6 +165,7 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
     // relationship to begin with
     secondary: [
       RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
       RelationshipEntityType.Attachment,
     ],
   },
@@ -186,7 +196,32 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
       RelationshipEntityType.Journal,
       RelationshipEntityType.Note,
       RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
     ],
+    // off the side of an event, a place answers "what could I do here" - not
+    // every event ever held there
+    asChild: [
+      RelationshipEntityType.Task,
+      RelationshipEntityType.Habit,
+      RelationshipEntityType.Project,
+    ],
+  },
+  [RelationshipEntityType.TimeSpace]: {
+    nests: true,
+    primary: [
+      RelationshipEntityType.Task,
+      RelationshipEntityType.Habit,
+      RelationshipEntityType.Project,
+      RelationshipEntityType.Note,
+      RelationshipEntityType.Journal,
+      RelationshipEntityType.Person,
+      RelationshipEntityType.Event,
+      RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
+    ],
+    // added: everything else that happened here, worth seeing once you have
+    // opened the place itself
+    secondary: [],
     // off the side of an event, a place answers "what could I do here" - not
     // every event ever held there
     asChild: [
@@ -205,6 +240,7 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
     // added: where you do it, and what it belongs to
     secondary: [
       RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
       RelationshipEntityType.Project,
       RelationshipEntityType.Event,
     ],
@@ -228,7 +264,10 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
       RelationshipEntityType.Habit,
       RelationshipEntityType.Attachment,
     ],
-    secondary: [RelationshipEntityType.Location],
+    secondary: [
+      RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
+    ],
   },
   [RelationshipEntityType.Note]: {
     // was empty, which made a note's own panel permanently say "no stuff
@@ -241,7 +280,11 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
       RelationshipEntityType.Note,
       RelationshipEntityType.Attachment,
     ],
-    secondary: [RelationshipEntityType.Person, RelationshipEntityType.Location],
+    secondary: [
+      RelationshipEntityType.Person,
+      RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
+    ],
   },
   [RelationshipEntityType.Person]: {
     primary: [
@@ -255,6 +298,7 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
     ],
     secondary: [
       RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
       RelationshipEntityType.Project,
     ],
   },
@@ -278,7 +322,7 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
 /** everything an entity shows, or just one panel's worth */
 export const viewTypes = (
   entityType: RelationshipEntityType,
-  priority?: "primary" | "secondary"
+  priority?: "primary" | "secondary",
 ): RelationshipEntityType[] =>
   priority
     ? VIEWS[entityType][priority]
@@ -288,14 +332,14 @@ export const viewTypes = (
 export const matchesView = (
   entityType: RelationshipEntityType,
   neighbourType: RelationshipEntityType,
-  priority?: "primary" | "secondary"
+  priority?: "primary" | "secondary",
 ): boolean =>
   !priority || viewTypes(entityType, priority).includes(neighbourType);
 
 /** whether a neighbour is worth showing underneath this entity */
 export const isWorthShowingUnder = (
   parentType: RelationshipEntityType,
-  neighbourType: RelationshipEntityType
+  neighbourType: RelationshipEntityType,
 ): boolean =>
   (VIEWS[parentType].asChild ?? viewTypes(parentType)).includes(neighbourType);
 
@@ -314,7 +358,7 @@ export const nests = (entityType: RelationshipEntityType): boolean =>
 /** the order neighbours read in, following how the panels are listed */
 export const viewOrder = (
   entityType: RelationshipEntityType,
-  neighbourType: RelationshipEntityType
+  neighbourType: RelationshipEntityType,
 ): number => viewTypes(entityType).indexOf(neighbourType);
 
 export interface RelationshipTypeRule {
@@ -430,7 +474,7 @@ export interface CanonicalEdge {
  */
 export const canonicalEdge = (
   a: RelationshipEntityType,
-  b: RelationshipEntityType
+  b: RelationshipEntityType,
 ): CanonicalEdge | null => {
   const forward = EDGES[a]?.[b];
   if (forward) {
@@ -448,21 +492,21 @@ export const canonicalEdge = (
 /** whether these two types are allowed to be linked at all */
 export const canRelate = (
   a: RelationshipEntityType,
-  b: RelationshipEntityType
+  b: RelationshipEntityType,
 ): boolean => canonicalEdge(a, b) !== null;
 
 /** every type you are allowed to attach to this one, for the create form */
 export const allowedTargetsFor = (
-  entityType: RelationshipEntityType
+  entityType: RelationshipEntityType,
 ): RelationshipEntityType[] =>
   Object.values(RelationshipEntityType).filter((other) =>
-    canRelate(entityType, other)
+    canRelate(entityType, other),
   );
 
 /** the verbs the form has to offer for a pair, default first */
 export const typeOptionsFor = (
   a: RelationshipEntityType,
-  b: RelationshipEntityType
+  b: RelationshipEntityType,
 ): RelationshipType[] => {
   const edge = canonicalEdge(a, b);
   if (!edge) {
@@ -481,7 +525,7 @@ export const typeOptionsFor = (
  */
 export const labelFor = (
   type: RelationshipType,
-  viewpoint: "source" | "target"
+  viewpoint: "source" | "target",
 ): string => {
   const rule = RELATIONSHIP_TYPE_RULES[type];
   return viewpoint === "source" ? rule.label : rule.inverseLabel;
@@ -512,11 +556,11 @@ const KNOWN_TYPES = new Set<string>(Object.values(RelationshipType));
  * Until then they fall back to the table's default of `blocks`.
  */
 export const edgeTypeOf = (
-  relationship: IRelationship
+  relationship: IRelationship,
 ): RelationshipType | null => {
   const edge = canonicalEdge(
     relationship.source_type,
-    relationship.target_type
+    relationship.target_type,
   );
 
   if (!edge) {
@@ -560,7 +604,7 @@ export interface ResolvedEdge {
  */
 export const resolveEdge = (
   relationship: IRelationship,
-  viewer: EntityRef
+  viewer: EntityRef,
 ): ResolvedEdge | null => {
   const type = edgeTypeOf(relationship);
   if (!type) {
@@ -584,7 +628,7 @@ export const resolveEdge = (
 
   const edge = canonicalEdge(
     relationship.source_type,
-    relationship.target_type
+    relationship.target_type,
   )!;
 
   // when both ends are the same type the types cannot tell the ends apart, so
@@ -596,8 +640,8 @@ export const resolveEdge = (
         ? "source"
         : "target"
       : viewer.type === edge.source
-      ? "source"
-      : "target";
+        ? "source"
+        : "target";
 
   return { id: relationship.id, type, viewpoint, other };
 };

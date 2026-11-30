@@ -28,6 +28,7 @@ export interface ParsedLine {
   habits: string[];
   projects: string[];
   attachments: string[];
+  timeSpaces: string[];
 }
 
 type MentionBucket =
@@ -36,7 +37,8 @@ type MentionBucket =
   | "locations"
   | "habits"
   | "projects"
-  | "attachments";
+  | "attachments"
+  | "timeSpaces";
 
 type MentionNodeType = (typeof MENTION_KEYS)[keyof typeof MENTION_KEYS];
 
@@ -52,6 +54,7 @@ const MENTION_BUCKETS: Record<MentionNodeType, MentionBucket | null> = {
   [MENTION_KEYS.habit]: "habits",
   [MENTION_KEYS.project]: "projects",
   [MENTION_KEYS.attachment]: "attachments",
+  [MENTION_KEYS.timeSpace]: "timeSpaces",
   [MENTION_KEYS.param]: null,
 };
 
@@ -92,6 +95,7 @@ const parseParagraph = (paragraph: JSONContent): ParsedLine | null => {
     habits: [],
     projects: [],
     attachments: [],
+    timeSpaces: [],
   };
 
   const text = nodes

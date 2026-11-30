@@ -8,6 +8,7 @@ export enum RelationshipEntityType {
   Person = "person",
   Location = "location",
   Attachment = "attachment",
+  TimeSpace = "timeSpace",
 }
 
 export interface IRelationship {
