@@ -121,6 +121,10 @@ export const CreateRelationshipsForm: FC<CreateEventFormProps> = ({
       id: Number(id),
       type: RelationshipEntityType.Attachment,
     })),
+    ...line.timeSpaces.map((id) => ({
+      id: Number(id),
+      type: RelationshipEntityType.TimeSpace,
+    })),
   ];
 
   const applyNote = async (line: ParsedLine) => {
@@ -146,7 +150,7 @@ export const CreateRelationshipsForm: FC<CreateEventFormProps> = ({
           id: Number(id),
           type: RelationshipEntityType.Task,
         })),
-      ].map((target) => link(ref, target))
+      ].map((target) => link(ref, target)),
     );
   };
 
@@ -170,13 +174,13 @@ export const CreateRelationshipsForm: FC<CreateEventFormProps> = ({
     await Promise.all(
       [
         ...mentionsOf(line).filter(
-          (m) => m.type !== RelationshipEntityType.Person
+          (m) => m.type !== RelationshipEntityType.Person,
         ),
         ...line.tasks.map((id) => ({
           id: Number(id),
           type: RelationshipEntityType.Task,
         })),
-      ].map((target) => link(ref, target))
+      ].map((target) => link(ref, target)),
     );
   };
 

@@ -12,13 +12,22 @@ export const AttachmentsList = forwardRef(
     const { data: attachments } = useAttachmentsState();
     const items = attachments
       .filter((att) =>
-        att.file_name.toLowerCase().startsWith(query.toLowerCase())
+        att.file_name.toLowerCase().startsWith(query.toLowerCase()),
       )
       .slice(0, 5)
       .map<Item>((att) => ({ id: att.id, label: att.file_name }));
 
-    const { selectedIndex, selectItem } = useItemSelectorHandler({
-      command,
+    const handleSelectItem = (index: number) => {
+      const item = items[index];
+
+      command({
+        id: `${item.id}`,
+        label: item.label,
+      });
+    };
+
+    const { selectedIndex } = useItemSelectorHandler({
+      selectItem: handleSelectItem,
       query,
       ref,
       items,
@@ -32,7 +41,7 @@ export const AttachmentsList = forwardRef(
               <SelectableItem
                 key={attachment.id}
                 selected={selectedIndex === index}
-                onSelect={() => selectItem(index)}
+                onSelect={() => handleSelectItem(index)}
                 item={attachment}
               />
             );
@@ -40,7 +49,7 @@ export const AttachmentsList = forwardRef(
         </CardContent>
       </Card>
     );
-  }
+  },
 );
 
 AttachmentsList.displayName = "AttachmentsList";

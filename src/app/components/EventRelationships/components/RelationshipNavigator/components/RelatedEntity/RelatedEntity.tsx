@@ -11,6 +11,7 @@ import { RelatedPerson } from "../RelatedPerson";
 import { RelatedProject } from "../RelatedProject/RelatedProject";
 import { RelatedEntityActions } from "../RelatedEntityActions";
 import { RelatedAttachment } from "../RelatedAttachment";
+import { RelatedTimeSpace } from "@/app/components/EventRelationships/components/RelationshipNavigator/components/RelatedTimeSpace/RelatedTimeSpace";
 
 export type RelatedEntityVariant = "full" | "compact" | "icon";
 export interface RelatedEntityProps {
@@ -49,6 +50,8 @@ export const RelatedEntity: FC<RelatedEntityProps> = ({ node, variant }) => {
         return <RelatedProject {...props} related={children} />;
       case RelationshipEntityType.Attachment:
         return <RelatedAttachment {...props} related={children} />;
+      case RelationshipEntityType.TimeSpace:
+        return <RelatedTimeSpace {...props} related={children} />;
       default:
         return <div>error</div>;
     }

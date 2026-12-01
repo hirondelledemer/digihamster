@@ -1,46 +1,60 @@
 "use client";
 
-import { differenceInCalendarDays } from "date-fns";
 import { FC } from "react";
 
-import { parseBackendDate } from "@/utils/date";
 import { useCalendarDate } from "@/app/utils/hooks/use-calendar-date";
-import { useActiveTimeSpaces } from "@/app/utils/hooks/use-time-spaces/selectors";
-import { ITimeSpace, TimeSpaceKind } from "@/app/utils/types/time-space";
+import {
+  useActiveTimeSpaces,
+  useTimeSpaceById,
+} from "@/app/utils/hooks/use-time-spaces/selectors";
+import { useRelationshipTree } from "@/utils/hooks/use-relationships/use-relationship-tree";
+import { RelationshipEntityType } from "@/utils/types/relationship";
+import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
+import { IconClock } from "@tabler/icons-react";
+import { RelatedEntity } from "@/app/components/EventRelationships/components/RelationshipNavigator/components/RelatedEntity";
 
-import { Badge } from "../../../ui/badge";
+const ActiveTimeSpace: FC<{ id: number }> = ({ id }) => {
+  const timeSpace = useTimeSpaceById(id);
 
-export interface ActiveTimeSpacesProps {
-  testId?: string;
-}
+  const tree = useRelationshipTree(
+    { id: id, type: RelationshipEntityType.TimeSpace },
+    {
+      depth: 1,
+      priority: "primary",
+    },
+  );
 
-/**
- * "day 2 of 3" - where you are inside a multi-day window. A one-day range has
- * nothing to say (it is always day 1 of 1), and a yearly month is a season
- * rather than something you are counting down.
- */
-const describeProgress = (timeSpace: ITimeSpace, date: Date): string | null => {
-  if (timeSpace.kind !== TimeSpaceKind.DateRange) {
+  if (!timeSpace) {
     return null;
   }
 
-  const start = parseBackendDate(timeSpace.params.start);
-  const total =
-    differenceInCalendarDays(parseBackendDate(timeSpace.params.end), start) + 1;
-
-  if (total < 2) {
-    return null;
-  }
-
-  return `day ${differenceInCalendarDays(date, start) + 1} of ${total}`;
+  return (
+    <Card className="p-0 rounded-md">
+      <CardHeader className="p-4 pt-2">
+        <CardTitle className="flex gap-2">
+          <IconClock
+            size={16}
+            color={timeSpace.color}
+            className="hover:animate-wiggle cursor-pointer"
+            aria-label="location"
+          />
+          <div style={{ color: timeSpace.color }}>{timeSpace.title}</div>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-2">
+        {tree.children.map((child) => (
+          <RelatedEntity
+            key={child.edge?.id ?? `${child.entity.type}-${child.entity.id}`}
+            node={child}
+            variant="full"
+          />
+        ))}
+      </CardContent>
+    </Card>
+  );
 };
 
-/**
- * The time spaces the calendar's selected day falls inside. Renders nothing on
- * an ordinary day, so the strip only takes up room when it has something to
- * say.
- */
-export const ActiveTimeSpaces: FC<ActiveTimeSpacesProps> = ({ testId }) => {
+export const ActiveTimeSpaces: FC = () => {
   const { selectedDate } = useCalendarDate();
   const timeSpaces = useActiveTimeSpaces(selectedDate);
 
@@ -49,28 +63,10 @@ export const ActiveTimeSpaces: FC<ActiveTimeSpacesProps> = ({ testId }) => {
   }
 
   return (
-    <div data-testid={testId} className="mb-3 flex flex-wrap items-center gap-2">
-      {timeSpaces.map((timeSpace) => {
-        const progress = describeProgress(timeSpace, selectedDate);
-
-        return (
-          <Badge
-            key={timeSpace.id}
-            // `custom` tints the badge with the colour; without one there is
-            // nothing to tint, and the default variant would shout
-            variant={timeSpace.color ? "custom" : "secondary"}
-            color={timeSpace.color}
-            className="gap-1.5 font-normal"
-          >
-            <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-current"
-              aria-hidden
-            />
-            <span>{timeSpace.title}</span>
-            {progress ? <span className="opacity-60">{progress}</span> : null}
-          </Badge>
-        );
-      })}
+    <div className="flex flex-col gap-2">
+      {timeSpaces.map((t) => (
+        <ActiveTimeSpace key={t.id} id={t.id} />
+      ))}
     </div>
   );
 };

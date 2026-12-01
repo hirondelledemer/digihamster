@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { toBackendDate } from "@/utils/date";
+import { toBackendDateTime } from "@/utils/date";
 
 import { ITimeSpace, TimeSpaceKind } from "../../types/time-space";
 import { useTimeSpacesState } from "./state-context";
@@ -16,11 +16,11 @@ import { useTimeSpacesState } from "./state-context";
  */
 export const isTimeSpaceActive = (
   timeSpace: ITimeSpace,
-  date: Date
+  date: Date,
 ): boolean => {
   switch (timeSpace.kind) {
     case TimeSpaceKind.DateRange: {
-      const day = toBackendDate(date);
+      const day = toBackendDateTime(date);
       return timeSpace.params.start <= day && day <= timeSpace.params.end;
     }
     case TimeSpaceKind.YearlyMonth:
@@ -47,6 +47,18 @@ export const useActiveTimeSpaces = (date: Date): ITimeSpace[] => {
 
           return a.title.localeCompare(b.title);
         }),
-    [data, date]
+    [data, date],
   );
+};
+
+export const useTimeSpaceById = (
+  id: number | null | undefined,
+): ITimeSpace | null => {
+  const { data } = useTimeSpacesState();
+
+  if (id === null || id === undefined) {
+    return null;
+  }
+
+  return data.find((timeSpace) => timeSpace.id === id) ?? null;
 };

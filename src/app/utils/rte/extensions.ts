@@ -14,6 +14,8 @@ import { AttachmentsList } from "./AttachmentsList";
 import { HabitsList } from "./HabitsList";
 import { TasksList } from "./TasksList";
 import { MentionList } from "./MentionList";
+import { TimeSpacesList } from "@/utils/rte/TimeSpacesList";
+import { TimeSpaceChip } from "@/utils/rte/TimeSpaceChip";
 
 const PersonMention = Mention.extend({
   name: MENTION_KEYS.person,
@@ -51,11 +53,11 @@ const ProjectMention = Mention.extend({
             ...acc,
             ...(
               curr.content?.filter(
-                (val) => val.type === MENTION_KEYS.project
+                (val) => val.type === MENTION_KEYS.project,
               ) || []
             ).map((mention) => mention!.attrs!),
           ],
-          []
+          [],
         ).length < 1
       );
     },
@@ -108,6 +110,21 @@ const AttachmentMention = Mention.extend({
     },
   });
 
+const TimeSpaceMention = Mention.extend({
+  name: MENTION_KEYS.timeSpace,
+})
+  .configure({
+    suggestion: {
+      char: "/c ",
+      pluginKey: new PluginKey("timeSuggestion"),
+    },
+  })
+  .extend({
+    addNodeView() {
+      return ReactNodeViewRenderer(TimeSpaceChip);
+    },
+  });
+
 const ParamsMention = Mention.extend({
   name: MENTION_KEYS.param,
 }).configure({
@@ -135,6 +152,9 @@ export const mentionExtensions = [
   }),
   AttachmentMention.configure({
     suggestion: getMentionsConfig(AttachmentsList),
+  }),
+  TimeSpaceMention.configure({
+    suggestion: getMentionsConfig(TimeSpacesList),
   }),
   LocationMention.configure({
     HTMLAttributes: {

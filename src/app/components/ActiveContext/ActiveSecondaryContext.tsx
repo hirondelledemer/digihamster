@@ -11,6 +11,7 @@ import { RelationshipEntityType } from "@/app/utils/types/relationship";
 import { ScrollArea } from "@/app/components/ui/scroll-area";
 import { parseBackendDateTime } from "@/utils/date";
 import { ActiveTaskList } from "../ActiveTaskList";
+import { ActiveTimeSpaces } from "@/molecules/time-spaces/ActiveTimeSpaces";
 
 export const ActiveSecondaryContext: FC = (): JSX.Element | null => {
   const selectedEvent = useSelectedEvent();
@@ -26,11 +27,12 @@ export const ActiveSecondaryContext: FC = (): JSX.Element | null => {
   }
 
   return (
-    <div className="w-full h-full ">
+    <div className="w-full h-full">
       <ScrollArea className="h-[50%] pb-5">
         <ActiveTaskList />
       </ScrollArea>
-      <ScrollArea className="h-[50%]">
+      <ScrollArea className="h-[50%] flex flex-col gap-2">
+        <ActiveTimeSpaces />
         <RelationshipNavigator
           entityId={selectedEvent.id}
           entityType={RelationshipEntityType.Event}
