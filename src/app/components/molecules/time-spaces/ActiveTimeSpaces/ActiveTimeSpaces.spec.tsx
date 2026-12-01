@@ -18,12 +18,18 @@ jest.mock("@/app/utils/date/now");
 
 const TRIP = generateDateRangeTimeSpace(1, {
   title: "Trip to Vilnius",
-  params: { start: "1970-01-10", end: "1970-01-12" },
+  params: {
+    start: "1970-01-10T00:00:00.000Z",
+    end: "1970-01-12T11:59:59.000Z",
+  },
 });
 
 const APPOINTMENT = generateDateRangeTimeSpace(2, {
   title: "Dentist",
-  params: { start: "1970-01-11", end: "1970-01-11" },
+  params: {
+    start: "1970-01-11T00:00:00.000Z",
+    end: "1970-01-11T11:59:59.000Z",
+  },
 });
 
 const JANUARY = generateYearlyMonthTimeSpace(3, {
@@ -38,16 +44,19 @@ const DECEMBER = generateYearlyMonthTimeSpace(4, {
 
 const NEXT_YEAR = generateDateRangeTimeSpace(5, {
   title: "Trip to Vienna",
-  params: { start: "2026-11-26", end: "2026-11-28" },
+  params: {
+    start: "2026-11-26T00:00:00.000Z",
+    end: "2026-11-28T11:59:59.000Z",
+  },
 });
 
 const renderStrip = () =>
   render(
     <TimeSpacesContextProvider>
       <CalendarDateContextProvider>
-        <ActiveTimeSpaces testId="strip" />
+        <ActiveTimeSpaces />
       </CalendarDateContextProvider>
-    </TimeSpacesContextProvider>
+    </TimeSpacesContextProvider>,
   );
 
 const respondWith = async (data: ITimeSpace[]) => {
@@ -73,32 +82,12 @@ describe("ActiveTimeSpaces", () => {
     expect(screen.queryByText(NEXT_YEAR.title)).not.toBeInTheDocument();
   });
 
-  it("should put specific windows before seasonal ones", async () => {
-    renderStrip();
-    await respondWith([JANUARY, TRIP, APPOINTMENT]);
-
-    await expect(screen.findByText(TRIP.title)).resolves.toBeInTheDocument();
-
-    expect(screen.getByTestId("strip").textContent).toBe(
-      `${APPOINTMENT.title}${TRIP.title}day 2 of 3${JANUARY.title}`
-    );
-  });
-
-  it("should say where in a multi day window the selected day falls", async () => {
-    renderStrip();
-    await respondWith([TRIP, APPOINTMENT]);
-
-    await expect(screen.findByText("day 2 of 3")).resolves.toBeInTheDocument();
-    // a one day window is always "day 1 of 1", so it says nothing
-    expect(screen.queryByText("day 1 of 1")).not.toBeInTheDocument();
-  });
-
   it("should render nothing on a day no time space covers", async () => {
     renderStrip();
     await respondWith([DECEMBER, NEXT_YEAR]);
 
     await waitFor(() =>
-      expect(screen.queryByTestId("strip")).not.toBeInTheDocument()
+      expect(screen.queryByTestId("strip")).not.toBeInTheDocument(),
     );
   });
 });

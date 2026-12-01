@@ -80,6 +80,10 @@ export const EDGES: Partial<
     [RelationshipEntityType.Location]: RelationshipType.Near,
     [RelationshipEntityType.TimeSpace]: RelationshipType.Near,
   },
+  [RelationshipEntityType.TimeSpace]: {
+    [RelationshipEntityType.Location]: RelationshipType.Near,
+    [RelationshipEntityType.TimeSpace]: RelationshipType.Near,
+  },
 };
 
 /**

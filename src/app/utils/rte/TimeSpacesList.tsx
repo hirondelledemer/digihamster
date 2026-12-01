@@ -5,7 +5,7 @@ import { useItemSelectorHandler } from "./use-item-selector-handler";
 import { Item, SelectableItem } from "./SelectableItem";
 import { useTimeSpacesState } from "@/utils/hooks/use-time-spaces/state-context";
 import { useTimeSpacesActions } from "@/utils/hooks/use-time-spaces/actions-context";
-import { TimeSpaceKind } from "@/utils/types/time-space";
+import { IDateRangeParams, TimeSpaceKind } from "@/utils/types/time-space";
 import { toBackendDateTime } from "@/utils/date";
 import { getTodayWithZeroHours } from "@/utils/date/now";
 import {
@@ -22,7 +22,14 @@ import {
 
 export type TimeSpacesListProps = MentionsConfigProps;
 
+type TimeSpaceOptions = {
+  id: number;
+  title: string;
+  params: IDateRangeParams;
+};
+
 const nowDate = getTodayWithZeroHours();
+
 const TIME_SPACES = [
   {
     id: -1,
@@ -91,10 +98,12 @@ const TIME_SPACES = [
   {
     id: -9,
     title: "Weekend",
-    start: toBackendDateTime(nextSaturday(nowDate)),
-    end: toBackendDateTime(endOfDay(nextSunday(nowDate))),
+    params: {
+      start: toBackendDateTime(nextSaturday(nowDate)),
+      end: toBackendDateTime(endOfDay(nextSunday(nowDate))),
+    },
   },
-];
+] as const satisfies TimeSpaceOptions[];
 
 export const TimeSpacesList = forwardRef(
   ({ command, query }: TimeSpacesListProps, ref) => {

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { toBackendDate } from "@/utils/date";
+import { toBackendDateTime } from "@/utils/date";
 
 import { ITimeSpace, TimeSpaceKind } from "../../types/time-space";
 import { useTimeSpacesState } from "./state-context";
@@ -20,7 +20,7 @@ export const isTimeSpaceActive = (
 ): boolean => {
   switch (timeSpace.kind) {
     case TimeSpaceKind.DateRange: {
-      const day = toBackendDate(date);
+      const day = toBackendDateTime(date);
       return timeSpace.params.start <= day && day <= timeSpace.params.end;
     }
     case TimeSpaceKind.YearlyMonth:

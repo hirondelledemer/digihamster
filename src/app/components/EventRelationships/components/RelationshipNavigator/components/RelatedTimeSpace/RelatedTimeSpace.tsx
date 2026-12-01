@@ -17,21 +17,18 @@ import { FC } from "react";
 import { RelatedEntity } from "../RelatedEntity";
 import { EntityTypeIcon } from "../../../EntityTypeIcon";
 import { RelatedEntityVariant } from "../RelatedEntity/RelatedEntity";
-import { useSetSearchParams } from "@/app/utils/url/search-params";
-import { QUERY_KEYS } from "@/app/utils/url/constants";
 import { useTimeSpaceById } from "@/utils/hooks/use-time-spaces/selectors";
 
 export const RelatedTimeSpace: FC<{
   id: number;
   variant: RelatedEntityVariant;
-  /** whatever the walk put under this location; empty when it stopped here */
+  /** whatever the walk put under this time space; empty when it stopped here */
   related?: RelationshipNode[];
   /** neighbour types behind this one, for the hint row of little icons */
   summary?: RelationshipEntityType[];
 }> = ({ id, variant, related = [], summary = [] }) => {
   const timeSpace = useTimeSpaceById(id);
   const { setActiveEntity } = useNavigator();
-  const setParams = useSetSearchParams();
 
   const selectEntity = () =>
     setActiveEntity({
@@ -51,7 +48,7 @@ export const RelatedTimeSpace: FC<{
             <IconClock
               size={variant === "compact" ? 24 : 16}
               color={timeSpace.color}
-              aria-label="location"
+              aria-label="time space"
               className="cursor"
               onClick={selectEntity}
             />
@@ -77,10 +74,7 @@ export const RelatedTimeSpace: FC<{
               size={16}
               color={timeSpace.color}
               className="hover:animate-wiggle cursor-pointer"
-              onClick={() =>
-                setParams(QUERY_KEYS.locationId, timeSpace.id.toString())
-              }
-              aria-label="location"
+              aria-label="time space"
             />
             <div style={{ color: timeSpace.color }}>{timeSpace.title}</div>
           </CardTitle>

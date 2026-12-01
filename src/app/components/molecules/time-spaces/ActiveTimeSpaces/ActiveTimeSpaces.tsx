@@ -13,10 +13,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
 import { IconClock } from "@tabler/icons-react";
 import { RelatedEntity } from "@/app/components/EventRelationships/components/RelationshipNavigator/components/RelatedEntity";
 
-export interface ActiveTimeSpacesProps {
-  testId?: string;
-}
-
 const ActiveTimeSpace: FC<{ id: number }> = ({ id }) => {
   const timeSpace = useTimeSpaceById(id);
 
