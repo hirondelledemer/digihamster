@@ -10,14 +10,16 @@ export const TimeSpaceChip: React.FC<NodeViewProps> = ({ node }) => {
     <NodeViewWrapper
       as="span"
       data-mention-id={id}
-      className="text-xs flex items-center gap-1"
+      className="text-xs inline-flex items-baseline gap-1"
       style={
         !!timeSpace
-          ? { color: timeSpace.color, borderColor: timeSpace.color }
+          ? {
+              color: timeSpace.color,
+            }
           : undefined
       }
     >
-      <IconClock size={16} />
+      <IconClock size={12} />
       <span>{label ?? id}</span>
     </NodeViewWrapper>
   );
