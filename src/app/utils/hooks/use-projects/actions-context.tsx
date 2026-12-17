@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { FieldsRequired } from "./api";
+import { FieldsRequired, ProjectSortParams } from "./api";
 import { ActionsContextValue } from "../use-crud/actions-context";
 import { IProject } from "../../types/project";
 
@@ -7,7 +7,11 @@ type ProjectActionsContextValue = ActionsContextValue<
   FieldsRequired,
   IProject
 > & {
-  updateOrder(projectIds: number[]): void;
+  updateOrder(
+    sortedOrder: number[],
+    id: number,
+    params: ProjectSortParams,
+  ): void;
 };
 
 const DEFAULT_PROJECTS_ACTIONS: ProjectActionsContextValue = {
@@ -18,7 +22,7 @@ const DEFAULT_PROJECTS_ACTIONS: ProjectActionsContextValue = {
 } as const;
 
 export const ProjectsActionsContext = createContext<ProjectActionsContextValue>(
-  DEFAULT_PROJECTS_ACTIONS
+  DEFAULT_PROJECTS_ACTIONS,
 );
 
 export const useProjectsActions = () => useContext(ProjectsActionsContext);

@@ -1,4 +1,3 @@
-import { arrayMove } from "@dnd-kit/sortable";
 import {
   ProjectsState,
   ProjectsStateAction,
@@ -56,17 +55,19 @@ export function reducer(state: ProjectsState, action: ProjectsStateAction) {
       };
     }
     case ProjectsStateActionType.UpdateOrder: {
-      const oldIndex = state.data.findIndex(
-        (p) => p.id === action.payload.movedProjectId,
+      const rank = new Map(
+        action.payload.sortedIds.map((id, index) => [id, index]),
       );
-      const newIndex = state.data.findIndex(
-        (p) => p.id === action.payload.overProjectId,
-      );
+
+      const sorted = [...state.data].sort((a, b) => {
+        const rankA = rank.get(a.id) ?? Number.POSITIVE_INFINITY;
+        const rankB = rank.get(b.id) ?? Number.POSITIVE_INFINITY;
+        return rankA - rankB;
+      });
 
       return {
         ...state,
-        isLoading: false,
-        data: arrayMove(state.data, oldIndex, newIndex),
+        data: sorted,
       };
     }
     default: {

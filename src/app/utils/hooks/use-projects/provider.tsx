@@ -5,7 +5,7 @@ import { useToast } from "@/app/components/ui/use-toast";
 import { reducer } from "./reducer";
 
 import { ProjectsStateAction, ProjectsStateActionType } from "./actions";
-import { api, FieldsRequired } from "./api";
+import { api, FieldsRequired, ProjectSortParams } from "./api";
 import { ProjectsStateContext } from "./state-context";
 import { ProjectsActionsContext } from "./actions-context";
 import { IProject } from "../../types/project";
@@ -13,7 +13,7 @@ import { getApiErrorMessage } from "../../axios";
 
 const handleApiError = (
   error: unknown,
-  toast: ReturnType<typeof useToast>["toast"]
+  toast: ReturnType<typeof useToast>["toast"],
 ) => {
   toast({
     title: "Error",
@@ -24,7 +24,7 @@ const handleApiError = (
 
 const handleSuccessToast = (
   toast: ReturnType<typeof useToast>["toast"],
-  message: string
+  message: string,
 ) => {
   toast({
     title: "Success",
@@ -34,10 +34,32 @@ const handleSuccessToast = (
 
 const fetchProjects = async (
   dispatch: React.Dispatch<ProjectsStateAction>,
-  toast: ReturnType<typeof useToast>["toast"]
+  toast: ReturnType<typeof useToast>["toast"],
 ) => {
   try {
     dispatch({ type: ProjectsStateActionType.StartLoading });
+    const projectResponse = await api.getProjects();
+
+    dispatch({
+      type: ProjectsStateActionType.FinishLoading,
+      payload: {
+        data: projectResponse.data,
+      },
+    });
+  } catch (err) {
+    dispatch({
+      type: ProjectsStateActionType.Error,
+      payload: { errorMessage: err },
+    });
+    handleApiError(err, toast);
+  }
+};
+
+const reFetchProjects = async (
+  dispatch: React.Dispatch<ProjectsStateAction>,
+  toast: ReturnType<typeof useToast>["toast"],
+) => {
+  try {
     const projectResponse = await api.getProjects();
 
     dispatch({
@@ -70,6 +92,10 @@ export const ProjectsContextProvider = ({
 
   const fetchProjectsMemoized = useCallback(() => {
     fetchProjects(dispatch, toast);
+  }, [toast]);
+
+  const reFetchProjectsMemoized = useCallback(() => {
+    reFetchProjects(dispatch, toast);
   }, [toast]);
 
   useEffect(() => {
@@ -120,14 +146,14 @@ export const ProjectsContextProvider = ({
         return null;
       }
     },
-    [toast]
+    [toast],
   );
 
   const updateProject = useCallback(
     async (
       projectId: number,
       props: Partial<IProject>,
-      onDone?: () => void
+      onDone?: () => void,
     ) => {
       try {
         dispatch({
@@ -150,7 +176,7 @@ export const ProjectsContextProvider = ({
         return null;
       }
     },
-    [toast]
+    [toast],
   );
 
   const deleteProject = useCallback(
@@ -173,18 +199,22 @@ export const ProjectsContextProvider = ({
         handleApiError(e, toast);
       }
     },
-    [toast]
+    [toast],
   );
 
-  const updateOrder = async (sortedProjectIds: number[]) => {
-    sortedProjectIds.forEach((id, index) => {
-      dispatch({
-        type: ProjectsStateActionType.UpdateProject,
-        payload: { id, project: { sort_order: index + 1 } },
-      });
+  const updateOrder = async (
+    sortedIds: number[],
+    id: number,
+    params: ProjectSortParams,
+  ) => {
+    dispatch({
+      type: ProjectsStateActionType.UpdateOrder,
+      payload: { sortedIds },
     });
+
     try {
-      await api.reorder(sortedProjectIds);
+      await api.reorder(id, params);
+      reFetchProjectsMemoized();
       toast({
         title: "Success",
         description: "Projects have been reordered successfully",

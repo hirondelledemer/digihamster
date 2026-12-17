@@ -39,7 +39,7 @@ const Projects: FC = (): JSX.Element => {
   const { data: tasks } = useTasksState();
 
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(
-    null
+    null,
   );
 
   const [enableSorting, setEnableSorting] = useState<boolean>(false);
@@ -49,20 +49,20 @@ const Projects: FC = (): JSX.Element => {
     ? projects.filter(
         (project) =>
           project.status === ProjectStatus.Todo ||
-          project.status === ProjectStatus.Doing
+          project.status === ProjectStatus.Doing,
       )
     : projects;
 
   const sortedProjects = filteredProjects.sort(
     (projectA, projectB) =>
-      (projectA.sort_order || 0) - (projectB.sort_order || 0)
+      (projectA.sort_order || 0) - (projectB.sort_order || 0),
   );
 
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
+    }),
   );
   const [openTaskForm, setOpenTaskForm] = useState<{
     open: boolean;
@@ -96,7 +96,11 @@ const Projects: FC = (): JSX.Element => {
     const newIndex = projects.findIndex((project) => project.id === over.id);
     const reordered = arrayMove(projects, oldIndex, newIndex);
 
-    updateOrder(reordered.map((project) => project.id));
+    updateOrder(
+      reordered.map((p) => p.id),
+      Number(active.id),
+      { before_id: Number(over.id) },
+    );
   };
 
   if (isLoading) {

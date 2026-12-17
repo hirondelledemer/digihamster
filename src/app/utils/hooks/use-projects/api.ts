@@ -7,10 +7,18 @@ export type FieldsRequired = Pick<
 >;
 
 export const PROJECTS_PATH = "/projects";
-export const PROJECTS_ORDER_PATH = "/projects/order";
-
 export const getProjectsPath = (id: number) => `${PROJECTS_PATH}/${id}`;
+export const getProjectsPositionPath = (id: number) =>
+  `${PROJECTS_PATH}/${id}/position`;
 
+export type ProjectSortParams =
+  | {
+      to: "top" | "bottom";
+    }
+  | { after_id: number }
+  | { before_id: number };
+
+// TODO: use generic crud here
 export const api = {
   getProjects: () => apiClient.get<IProject[]>("/projects"),
   createProject: (data: FieldsRequired) =>
@@ -18,6 +26,6 @@ export const api = {
   updateProject: (id: number, props: Partial<IProject>) =>
     apiClient.patch<IProject, IProject>(getProjectsPath(id), props),
   deleteProject: (id: number) => apiClient.delete(getProjectsPath(id)),
-  reorder: (ids: number[]) =>
-    apiClient.patch(PROJECTS_ORDER_PATH, { project_ids: ids }),
+  reorder: (id: number, params: ProjectSortParams) =>
+    apiClient.patch(getProjectsPositionPath(id), params),
 } as const;

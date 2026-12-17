@@ -9,9 +9,9 @@ const ProjectProgress: FC = (): JSX.Element => {
   const { data: projects } = useProjectsState();
   const router = useRouter();
 
-  const activeProjects = projects
-    .filter((project) => project.status === ProjectStatus.Doing)
-    .sort((a, b) => a.sort_order - b.sort_order);
+  const activeProjects = projects.filter(
+    (project) => project.status === ProjectStatus.Doing,
+  );
 
   return (
     <div className="flex flex-col gap-3">

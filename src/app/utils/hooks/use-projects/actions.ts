@@ -52,8 +52,7 @@ export interface UpdateProjectAction {
 export interface UpdateOrderAction {
   type: ProjectsStateActionType.UpdateOrder;
   payload: {
-    movedProjectId: number;
-    overProjectId: number;
+    sortedIds: number[];
   };
 }
 
