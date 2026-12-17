@@ -1,14 +1,5 @@
-import { createContext, useContext } from "react";
-import { ProjectsState } from "./actions";
+import { projectsStore } from "./store";
 
-const DEFAULT_PROJECTS_STATE: ProjectsState = {
-  data: [],
-  defaultProject: null,
-  isLoading: true,
-  errorMessage: undefined,
-} as const;
+export const ProjectsStateContext = projectsStore.StateContext;
 
-export const ProjectsStateContext =
-  createContext<ProjectsState>(DEFAULT_PROJECTS_STATE);
-
-export const useProjectsState = () => useContext(ProjectsStateContext);
+export const useProjectsState = projectsStore.useEntityState;
