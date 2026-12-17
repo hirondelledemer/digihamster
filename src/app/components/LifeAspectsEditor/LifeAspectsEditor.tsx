@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useLifeAspectsState } from "@/app/utils/hooks/use-life-aspects/state-context";
-import { LifeAspect, LifeAspectAsset } from "@/models/life-aspect";
 import { api } from "@/app/utils/hooks/use-life-aspects/api";
 import { Button } from "@/app/components/ui/button";
 import { Textarea } from "@/app/components/ui/textarea";
+import { ILifeAspect, LifeAspectAsset } from "@/utils/types/life-aspect";
 
 const ASSETS: LifeAspectAsset[] = [
   "tree",
@@ -15,10 +15,10 @@ const ASSETS: LifeAspectAsset[] = [
   "river",
   "mountains",
   "pumpkinGarden",
-  "defaultScore",
+  // "defaultScore",
 ];
 
-function serialize(lifeAspects: LifeAspect[]): string {
+function serialize(lifeAspects: ILifeAspect[]): string {
   return lifeAspects
     .map(
       (la) => `${la.id} / ${la.title} / ${la.description ?? ""} / ${la.asset}`,
@@ -38,9 +38,7 @@ function parseLine(line: string): {
   if (!title) return null;
   const description = parts[2] ?? "";
   const rawAsset = parts[3] ?? "";
-  const asset: LifeAspectAsset = ASSETS.includes(rawAsset as LifeAspectAsset)
-    ? (rawAsset as LifeAspectAsset)
-    : "defaultScore";
+  const asset: LifeAspectAsset = rawAsset as LifeAspectAsset;
   return { id, title, description, asset };
 }
 

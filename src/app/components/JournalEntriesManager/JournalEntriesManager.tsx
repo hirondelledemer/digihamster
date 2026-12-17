@@ -73,7 +73,7 @@ const JournalEntriesManager: FC<JournalEntriesManagerProps> = ({ testId }) => {
                         mentioned_people_ids: tags.map((tag) => Number(tag)), //TODO: what is this error?
                         json_note: contentJSON,
                       },
-                      () => setEditingId(null)
+                      () => setEditingId(null),
                     )
                   }
                 />

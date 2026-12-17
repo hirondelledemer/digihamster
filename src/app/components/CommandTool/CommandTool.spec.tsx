@@ -2,7 +2,6 @@ import { act } from "react";
 import CommandTool, { CommandToolProps } from "./CommandTool";
 import { getCommandToolTestkit } from "./CommandTool.testkit";
 import mockAxios from "jest-mock-axios";
-import { wrapWithTasksProvider } from "@/app/utils/tests/wraps";
 import { render, screen, userEvent, waitFor } from "@/config/utils/test-utils";
 import { rteTestId } from "../CreateTaskForm/CreateTaskForm";
 import { getRichTextEditorTestkit } from "../RichTextEditor/RichTextEditor.testkit";
@@ -24,13 +23,10 @@ describe("CommandTool", () => {
   const renderComponent = (props = defaultProps) =>
     getCommandToolTestkit(
       render(
-        wrapWithTasksProvider(
-          <ProjectsContextProvider>
-            <CommandTool {...props} />
-          </ProjectsContextProvider>,
-          { data: [] }
-        )
-      ).container
+        <ProjectsContextProvider>
+          <CommandTool {...props} />
+        </ProjectsContextProvider>,
+      ).container,
     );
 
   it("should render CommandTool", () => {
@@ -98,7 +94,7 @@ describe("CommandTool", () => {
       });
 
       expect(
-        screen.getByRole("heading", { name: /create task/i })
+        screen.getByRole("heading", { name: /create task/i }),
       ).toBeInTheDocument();
 
       const rte = screen.getByTestId(rteTestId);
