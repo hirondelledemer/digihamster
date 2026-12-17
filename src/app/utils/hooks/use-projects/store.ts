@@ -74,7 +74,7 @@ export const projectsStore = createCrudStore<
   // row carries stand-ins until the POST comes back
   toOptimistic: (data, tempId) => ({
     id: tempId,
-    sort_order: 0,
+    sort_order: "",
     created_at: now().toISOString(),
     ...data,
   }),

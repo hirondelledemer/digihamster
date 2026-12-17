@@ -9,7 +9,7 @@ export interface IProject {
   title: string;
   description: string;
   color: string;
-  sort_order: number;
+  sort_order: string;
   life_aspect_id: number;
   created_at: string;
   status: ProjectStatus;

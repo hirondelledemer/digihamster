@@ -6,7 +6,6 @@ import ProjectCard from "../ProjectCard";
 import { Button } from "../ui/button";
 import ProjectModalForm from "../ProjectModalForm";
 import {
-  arrayMove,
   SortableContext,
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
@@ -32,6 +31,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
 import { ITask, TaskStatus } from "@/app/utils/types/task";
 import { Card, CardHeader, CardTitle } from "../ui/card";
 import { ProjectStatus } from "@/app/utils/types/project";
+import { getProjectReorder } from "@/app/utils/projects/sort";
 
 const Projects: FC = (): JSX.Element => {
   const { data: projects, isLoading } = useProjectsState();
@@ -52,11 +52,6 @@ const Projects: FC = (): JSX.Element => {
           project.status === ProjectStatus.Doing,
       )
     : projects;
-
-  const sortedProjects = filteredProjects.sort(
-    (projectA, projectB) =>
-      (projectA.sort_order || 0) - (projectB.sort_order || 0),
-  );
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -88,19 +83,18 @@ const Projects: FC = (): JSX.Element => {
   const handleDragEnd = async (e: DragEndEvent) => {
     const { active, over } = e;
 
-    if (!over || active.id === over.id) {
+    if (!over) {
       return;
     }
 
-    const oldIndex = projects.findIndex((project) => project.id === active.id);
-    const newIndex = projects.findIndex((project) => project.id === over.id);
-    const reordered = arrayMove(projects, oldIndex, newIndex);
+    const activeId = Number(active.id);
+    const reorder = getProjectReorder(projects, activeId, Number(over.id));
 
-    updateOrder(
-      reordered.map((p) => p.id),
-      Number(active.id),
-      { before_id: Number(over.id) },
-    );
+    if (!reorder) {
+      return;
+    }
+
+    updateOrder(reorder.sortedIds, activeId, reorder.params);
   };
 
   if (isLoading) {
@@ -160,7 +154,7 @@ const Projects: FC = (): JSX.Element => {
             onDragEnd={handleDragEnd}
           >
             <SortableContext
-              items={sortedProjects}
+              items={filteredProjects}
               strategy={verticalListSortingStrategy}
               disabled={!enableSorting}
             >
@@ -182,7 +176,7 @@ const Projects: FC = (): JSX.Element => {
                   </CardHeader>
                 </Card>
               </div>
-              {sortedProjects.map((project, index) => (
+              {filteredProjects.map((project, index) => (
                 <div
                   key={project.id}
                   onClick={() => {

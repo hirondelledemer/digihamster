@@ -11,7 +11,7 @@ export const generateProject: (
     title: `Project ${i}`,
     description: `Project description ${i}`,
     color: COLORS_V2[i],
-    sort_order: 0,
+    sort_order: "0",
     created_at: DEFAULT_TEST_DATE,
     life_aspect_id: i,
     status: ProjectStatus.Todo,
