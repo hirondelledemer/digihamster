@@ -3,4 +3,5 @@ export const QUERY_KEYS = {
   eventId: "eventId",
   personId: "personId",
   locationId: "locationId",
+  projectId: "projectId",
 };

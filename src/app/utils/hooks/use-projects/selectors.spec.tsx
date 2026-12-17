@@ -17,7 +17,7 @@ describe("use-projects selectors", () => {
   const wrapper = (data: IProject[], isLoading = false) => {
     const ProjectsState = ({ children }: { children: ReactNode }) => (
       <ProjectsStateContext.Provider
-        value={{ data, defaultProject: null, isLoading }}
+        value={{ data, isLoading }}
       >
         {children}
       </ProjectsStateContext.Provider>

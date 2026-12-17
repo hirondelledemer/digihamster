@@ -90,7 +90,7 @@ describe("ProjectsContextProvider", () => {
       life_aspect_id: 1,
       status: ProjectStatus.Todo,
       description: "",
-      sort_order: 0,
+      sort_order: "0",
       created_at: DEFAULT_TEST_DATE,
     };
 
