@@ -16,6 +16,17 @@ import { rteTestId } from "../CreateTaskForm/CreateTaskForm";
 import { getRichTextEditorTestkit } from "../RichTextEditor/RichTextEditor.testkit";
 import { TaskStatus } from "@/app/utils/types/task";
 
+jest.mock("next/navigation", () => ({
+  ...jest.requireActual("next/navigation"),
+  useSearchParams: () => ({
+    get: jest.fn(),
+  }),
+  useRouter: () => ({
+    replace: jest.fn(),
+    push: jest.fn(),
+  }),
+}));
+
 const PROJECTS = generateListOfProjects(3);
 const EVENT = generateEvent(1, { project_id: PROJECTS[1].id });
 const TASKS = generateCustomTasksList([
@@ -51,7 +62,7 @@ describe("EditEventForm", () => {
             <EditEventForm {...props} />
           </TasksContextProvider>
         </EventsContextProvider>
-      </ProjectsContextProvider>
+      </ProjectsContextProvider>,
     );
 
   it("shows all the inputs", async () => {
@@ -61,20 +72,20 @@ describe("EditEventForm", () => {
 
     expect(screen.getByRole("textbox", { name: /title/i })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: /title/i })).toHaveValue(
-      EVENT.title
+      EVENT.title,
     );
     expect(
-      screen.getByRole("textbox", { name: /description/i })
+      screen.getByRole("textbox", { name: /description/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: /description/i })).toHaveValue(
-      EVENT.description
+      EVENT.description,
     );
     expect(
-      screen.getByRole("combobox", { name: /project/i })
+      screen.getByRole("combobox", { name: /project/i }),
     ).toBeInTheDocument();
 
     expect(
-      screen.getByRole("combobox", { name: /project/i })
+      screen.getByRole("combobox", { name: /project/i }),
     ).toHaveTextContent(PROJECTS[1].title);
     expect(screen.getByRole("button", { name: /save/i })).toBeInTheDocument();
   });
@@ -86,12 +97,12 @@ describe("EditEventForm", () => {
 
     await userEvent.type(
       screen.getByRole("textbox", { name: /title/i }),
-      " edited"
+      " edited",
     );
 
     await userEvent.type(
       screen.getByRole("textbox", { name: /description/i }),
-      " edited"
+      " edited",
     );
 
     await userEvent.click(screen.getByRole("combobox", { name: /project/i }));

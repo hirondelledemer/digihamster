@@ -17,28 +17,28 @@ describe("HabitForm", () => {
     it("should render all the fields", () => {
       render(<HabitForm editMode onDone={jest.fn()} habit={HABIT} />, {
         wrapper: providers(
-          lifeAspectsState({ data: [LIFE_ASPECT, LIFE_ASPECT_UPDATED] })
+          lifeAspectsState({ data: [LIFE_ASPECT, LIFE_ASPECT_UPDATED] }),
         ),
       });
 
       expect(
-        screen.getByRole("textbox", { name: /title/i })
+        screen.getByRole("textbox", { name: /title/i }),
       ).toBeInTheDocument();
 
       expect(
-        screen.getByRole("textbox", { name: /description/i })
+        screen.getByRole("textbox", { name: /description/i }),
       ).toBeInTheDocument();
 
       expect(
-        screen.getByRole("textbox", { name: /encouragement/i })
+        screen.getByRole("textbox", { name: /encouragement/i }),
       ).toBeInTheDocument();
 
       expect(
-        screen.getByRole("combobox", { name: /times per month/i })
+        screen.getByRole("combobox", { name: /times per month/i }),
       ).toBeInTheDocument();
 
       expect(
-        screen.getByRole("combobox", { name: /life aspect/i })
+        screen.getByRole("combobox", { name: /life aspect/i }),
       ).toBeInTheDocument();
     });
 
@@ -48,46 +48,46 @@ describe("HabitForm", () => {
       render(<HabitForm editMode onDone={jest.fn()} habit={HABIT} />, {
         wrapper: providers(
           lifeAspectsState({ data: [LIFE_ASPECT, LIFE_ASPECT_UPDATED] }),
-          habitActions({ updateHabit: updateHabitSpy })
+          habitActions({ updateHabit: updateHabitSpy }),
         ),
       });
 
       await userEvent.type(
         screen.getByRole("textbox", { name: /title/i }),
-        " updated"
+        " updated",
       );
 
       await userEvent.type(
         screen.getByRole("textbox", { name: /description/i }),
-        " updated"
+        " updated",
       );
 
       await userEvent.type(
         screen.getByRole("textbox", { name: /encouragement/i }),
-        " updated"
+        " updated",
       );
 
       await userEvent.click(
-        screen.getByRole("combobox", { name: /times per month/i })
+        screen.getByRole("combobox", { name: /times per month/i }),
       );
 
       await userEvent.click(
-        screen.getByRole("option", { name: /Twice a month/i })
+        screen.getByRole("option", { name: /Twice a month/i }),
       );
 
       await userEvent.click(
-        screen.getByRole("combobox", { name: /life aspect/i })
+        screen.getByRole("combobox", { name: /life aspect/i }),
       );
 
       await userEvent.click(
-        screen.getByRole("option", { name: /new aspect/i })
+        screen.getByRole("option", { name: /new aspect/i }),
       );
 
       await userEvent.click(screen.getByRole("button", { name: /save/i }));
 
       expect(updateHabitSpy).toHaveBeenCalledWith(HABIT.id, {
         description: "Habit desc 1 updated",
-        encouragement: " updated",
+        encouragement: "Habit encouragement 1 updated",
         life_aspect_id: 2,
         times_per_month: 2,
         title: "Habit 1 updated",

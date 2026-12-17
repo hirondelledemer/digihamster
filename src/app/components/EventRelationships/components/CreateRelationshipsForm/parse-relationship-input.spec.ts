@@ -14,7 +14,7 @@ describe("parseRelationshipInput", () => {
   it("returns nothing for an empty document", () => {
     expect(parseRelationshipInput({})).toStrictEqual([]);
     expect(
-      parseRelationshipInput({ type: "doc", content: [{ type: "paragraph" }] })
+      parseRelationshipInput({ type: "doc", content: [{ type: "paragraph" }] }),
     ).toStrictEqual([]);
   });
 
@@ -26,7 +26,7 @@ describe("parseRelationshipInput", () => {
         paragraph(
           mention(MENTION_KEYS.task, "7", "buy grocerries"),
           text(" "),
-          mention(MENTION_KEYS.location, "3", "shop")
+          mention(MENTION_KEYS.location, "3", "shop"),
         ),
       ],
     };
@@ -45,7 +45,7 @@ describe("parseRelationshipInput", () => {
       content: [
         paragraph(
           text("/n here is a note that i need to remember regarding "),
-          mention(MENTION_KEYS.person, "12", "mom")
+          mention(MENTION_KEYS.person, "12", "mom"),
         ),
       ],
     };
@@ -58,7 +58,7 @@ describe("parseRelationshipInput", () => {
         paragraphs: [
           paragraph(
             text("here is a note that i need to remember regarding "),
-            mention(MENTION_KEYS.person, "12", "mom")
+            mention(MENTION_KEYS.person, "12", "mom"),
           ),
         ],
         tasks: [],
@@ -67,6 +67,7 @@ describe("parseRelationshipInput", () => {
         habits: [],
         projects: [],
         attachments: [],
+        timeSpaces: [],
       },
     ]);
   });
@@ -78,7 +79,7 @@ describe("parseRelationshipInput", () => {
         paragraph(
           text("/j this is my thoughs, i need to talk about my "),
           mention(MENTION_KEYS.person, "12", "mom"),
-          text(" more")
+          text(" more"),
         ),
       ],
     };
@@ -88,7 +89,7 @@ describe("parseRelationshipInput", () => {
     expect(line.kind).toBe(LineKind.Journal);
     expect(line.people).toStrictEqual(["12"]);
     expect(line.text).toBe(
-      "this is my thoughs, i need to talk about my mom more"
+      "this is my thoughs, i need to talk about my mom more",
     );
   });
 
@@ -99,7 +100,7 @@ describe("parseRelationshipInput", () => {
         paragraph(
           mention(MENTION_KEYS.task, "7", "buy grocerries"),
           text(" "),
-          mention(MENTION_KEYS.location, "3", "shop")
+          mention(MENTION_KEYS.location, "3", "shop"),
         ),
         { type: "paragraph" },
         paragraph(text("/n remember this")),
@@ -122,7 +123,7 @@ describe("parseRelationshipInput", () => {
         paragraph(
           text("/n remember to call the bank"),
           { type: "hardBreak" },
-          text("they close at 5")
+          text("they close at 5"),
         ),
       ],
     };

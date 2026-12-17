@@ -12,6 +12,13 @@ import { TaskStatus } from "@/app/utils/types/task";
 import { addHours } from "date-fns";
 import { EVENTS_PATH, getEventsPath } from "@/app/utils/hooks/use-events/api";
 
+jest.mock("next/navigation", () => ({
+  ...jest.requireActual("next/navigation"),
+  useSearchParams: () => ({
+    get: jest.fn(),
+  }),
+}));
+
 describe("TodayEvent", () => {
   afterEach(() => {
     mockAxios.reset();

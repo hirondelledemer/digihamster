@@ -16,9 +16,7 @@ describe("use-projects selectors", () => {
 
   const wrapper = (data: IProject[], isLoading = false) => {
     const ProjectsState = ({ children }: { children: ReactNode }) => (
-      <ProjectsStateContext.Provider
-        value={{ data, isLoading }}
-      >
+      <ProjectsStateContext.Provider value={{ data, isLoading }}>
         {children}
       </ProjectsStateContext.Provider>
     );
@@ -100,6 +98,7 @@ describe("use-projects selectors", () => {
       expect(result.current).toStrictEqual({
         dimmed: "color-mix(in srgb, #ff0000 10%, transparent)",
         main: "#ff0000",
+        solid: "color-mix(in srgb, #ff0000 10%, hsl(var(--card)))",
       });
     });
 
@@ -110,7 +109,7 @@ describe("use-projects selectors", () => {
         wrapper: wrapper([work, home]),
       });
 
-      expect(result.current).toBeUndefined();
+      expect(result.current).toStrictEqual({ dimmed: "", main: "", solid: "" });
     });
   });
 });

@@ -45,7 +45,7 @@ describe("ProjectInfo", () => {
         <ProjectsContextProvider>
           <ProjectInfo {...props} />
         </ProjectsContextProvider>
-      </TasksContextProvider>
+      </TasksContextProvider>,
     );
 
   describe("projectId is present in the query params", () => {
@@ -62,12 +62,12 @@ describe("ProjectInfo", () => {
 
       mockAxios.mockResponseFor(
         { url: PROJECTS_PATH },
-        { data: DEFAULT_PROJECTS }
+        { data: DEFAULT_PROJECTS },
       );
       mockAxios.mockResponseFor({ url: TASKS_PATH }, { data: DEFAULT_TASKS });
 
       await expect(
-        screen.findByRole("heading", { name: SELECTED_PROJECT.title })
+        screen.findByRole("heading", { name: SELECTED_PROJECT.title }),
       ).resolves.toBeInTheDocument();
 
       expect(screen.getByText(DEFAULT_TASKS[0].title)).toBeInTheDocument();
@@ -89,12 +89,12 @@ describe("ProjectInfo", () => {
 
       mockAxios.mockResponseFor(
         { url: PROJECTS_PATH },
-        { data: DEFAULT_PROJECTS }
+        { data: DEFAULT_PROJECTS },
       );
       mockAxios.mockResponseFor({ url: TASKS_PATH }, { data: DEFAULT_TASKS });
 
       await expect(
-        screen.findByRole("heading", { name: SELECTED_PROJECT.title })
+        screen.findByRole("heading", { name: SELECTED_PROJECT.title }),
       ).resolves.toBeInTheDocument();
 
       const rte = await screen.findByTestId(rteTestId);
@@ -111,6 +111,7 @@ describe("ProjectInfo", () => {
         project_id: SELECTED_PROJECT.id,
         status: TaskStatus.Todo,
         title: "test",
+        event_id: null,
       });
     });
   });
