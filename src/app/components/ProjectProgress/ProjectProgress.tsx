@@ -2,12 +2,13 @@
 import React, { FC } from "react";
 import { useProjectsState } from "@/app/utils/hooks/use-projects/state-context";
 import { ProjectStatus } from "@/app/utils/types/project";
-import { useRouter } from "next/navigation";
 import ProjectCard from "../ProjectCard";
+import { useSetSearchParams } from "@/utils/url/search-params";
+import { QUERY_KEYS } from "@/utils/url/constants";
 
 const ProjectProgress: FC = (): JSX.Element => {
   const { data: projects } = useProjectsState();
-  const router = useRouter();
+  const setParams = useSetSearchParams();
 
   const activeProjects = projects.filter(
     (project) => project.status === ProjectStatus.Doing,
@@ -20,7 +21,7 @@ const ProjectProgress: FC = (): JSX.Element => {
           key={project.id}
           project={project}
           selected={false}
-          onClick={() => router.push(`/?projectId=${project.id}`, undefined)}
+          onClick={() => setParams(QUERY_KEYS.projectId, project.id.toString())}
         />
       ))}
     </div>
