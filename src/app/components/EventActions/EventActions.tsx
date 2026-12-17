@@ -53,7 +53,7 @@ export const EventActions: React.FC<EventActionsProps> = ({
   } = useEventsActions();
   const completeEvent = useCompleteEvent(event);
 
-  const { updateTask } = useTasksActions();
+  const { update: updateTask } = useTasksActions();
   const { data: tasks } = useTasksState();
   const [eventFormOpen, setEventFormOpen] = useState<boolean>(false);
 

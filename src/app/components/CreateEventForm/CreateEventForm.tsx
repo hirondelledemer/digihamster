@@ -47,7 +47,7 @@ export const CreateEventForm: FC<CreateEventFormProps> = ({
   projectId,
 }): JSX.Element => {
   const { create: createEvent } = useEventsActions();
-  const { updateTask } = useTasksActions();
+  const { update: updateTask } = useTasksActions();
   const { create: createRelationship } = useRelationshipsActions();
 
   const form = useForm<FormValues>({

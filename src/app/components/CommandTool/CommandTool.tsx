@@ -22,6 +22,7 @@ import { DialogTitle } from "@radix-ui/react-dialog";
 import TaskFormModal from "../TaskFormModal";
 import { WIKI_MESSAGES } from "./types";
 import { useTasksActions } from "@/app/utils/hooks/use-tasks/actions-context";
+import { TaskStatus } from "@/utils/types/task";
 
 export interface CommandToolProps {
   testId?: string;
@@ -50,7 +51,7 @@ const CommandTool: FC<CommandToolProps> = (): JSX.Element => {
     return () => window.removeEventListener("message", handleMessage);
   }, []);
 
-  const { createTask: createNewTask } = useTasksActions();
+  const { create: createNewTask } = useTasksActions();
   const [searchValue, setSearchValue] = useState<string>("");
   const router = useRouter();
 
@@ -88,9 +89,11 @@ const CommandTool: FC<CommandToolProps> = (): JSX.Element => {
   const createQuickTask = useCallback(() => {
     createNewTask({
       title: searchValue,
-      status: "doing",
-      deadline: undefined,
+      status: TaskStatus.Doing,
+      deadline: null,
       description: "",
+      project_id: null,
+      event_id: null,
     });
     setOpen(false);
   }, [createNewTask, searchValue]);

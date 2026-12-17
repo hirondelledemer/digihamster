@@ -47,14 +47,21 @@ export const TasksList = forwardRef(
     const [selectedIndex, setSelectedIndex] = useState(0);
 
     const tasks = useActiveTasks();
-    const { createTask } = useTasksActions();
+    const { create: createTask } = useTasksActions();
 
     useEffect(() => {
       setSelectedIndex(0);
     }, [query]);
 
     const handleAddTask = async (title: string) => {
-      const createdTask = await createTask({ title });
+      const createdTask = await createTask({
+        title,
+        project_id: null,
+        description: "",
+        status: TaskStatus.Todo,
+        deadline: null,
+        event_id: null,
+      });
       if (createdTask) {
         command({
           id: `${createdTask.id}`,
@@ -86,7 +93,7 @@ export const TasksList = forwardRef(
 
     const filteredItems = tasks
       .filter((task) =>
-        task.title.toLowerCase().startsWith(query.toLowerCase())
+        task.title.toLowerCase().startsWith(query.toLowerCase()),
       )
       .slice(0, 5);
 
@@ -144,12 +151,12 @@ export const TasksList = forwardRef(
                   task={task as ITask}
                 />
               );
-            }
+            },
           )}
         </CardContent>
       </Card>
     );
-  }
+  },
 );
 
 TasksList.displayName = "TaskList";

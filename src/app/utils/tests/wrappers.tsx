@@ -1,8 +1,5 @@
 import { ComponentProps, ReactElement, ReactNode } from "react";
-import {
-  TasksActionsContext,
-  TasksActionsContextValue,
-} from "../hooks/use-tasks/actions-context";
+import { TasksActionsContext } from "../hooks/use-tasks/actions-context";
 import { EventsStateContext } from "../hooks/use-events/state-context";
 import { RelationshipsActionsContext } from "../hooks/use-relationships/actions-context";
 import { AttachmentsActionsContext } from "../hooks/use-attachments/actions-context";
@@ -15,17 +12,19 @@ import { TooltipProvider } from "@/app/components/ui/tooltip";
 type Wrapper = (children: ReactNode) => ReactElement;
 
 export const taskActions = (
-  value: Partial<TasksActionsContextValue> = {}
+  value: Partial<
+    ComponentProps<typeof TasksActionsContext.Provider>["value"]
+  > = {},
 ): Wrapper =>
-  function TaskActionsWrapper(children) {
+  function TasksActionsWrapper(children) {
     return (
       <TasksActionsContext.Provider
         value={{
-          createTask: jest.fn(),
-          updateTask: jest.fn(),
-          deleteTask: jest.fn(),
-          reorderTasksInTheProject: jest.fn(),
-          reorderTasksInTheEvent: jest.fn(),
+          create: jest.fn(),
+          update: jest.fn(),
+          delete: jest.fn(),
+          updateEventOrder: jest.fn(),
+          updateProjectOrder: jest.fn(),
           ...value,
         }}
       >
@@ -37,7 +36,7 @@ export const taskActions = (
 export const eventsState = (
   value: Partial<
     ComponentProps<typeof EventsStateContext.Provider>["value"]
-  > = {}
+  > = {},
 ): Wrapper =>
   function EventsStateWrapper(children) {
     return (
@@ -56,7 +55,7 @@ export const eventsState = (
 export const relationshipsActions = (
   value: Partial<
     ComponentProps<typeof RelationshipsActionsContext.Provider>["value"]
-  > = {}
+  > = {},
 ): Wrapper =>
   function RelationshipsActionsWrapper(children) {
     return (
@@ -76,7 +75,7 @@ export const relationshipsActions = (
 export const attachmentActions = (
   value: Partial<
     ComponentProps<typeof AttachmentsActionsContext.Provider>["value"]
-  > = {}
+  > = {},
 ): Wrapper =>
   function TaskActionsWrapper(children) {
     return (
@@ -96,7 +95,7 @@ export const attachmentActions = (
 export const lifeAspectsState = (
   value: Partial<
     ComponentProps<typeof LifeAspectsStateContext.Provider>["value"]
-  > = {}
+  > = {},
 ): Wrapper =>
   function LifeAspectsStateWrapper(children) {
     return (
@@ -115,7 +114,7 @@ export const lifeAspectsState = (
 export const tasksState = (
   value: Partial<
     ComponentProps<typeof TasksStateContext.Provider>["value"]
-  > = {}
+  > = {},
 ): Wrapper =>
   function TasksStateWrapper(children) {
     return (
@@ -134,7 +133,7 @@ export const tasksState = (
 export const peopleState = (
   value: Partial<
     ComponentProps<typeof PeopleStateContext.Provider>["value"]
-  > = {}
+  > = {},
 ): Wrapper =>
   function PeopleStateWrapper(children) {
     return (
@@ -153,7 +152,7 @@ export const peopleState = (
 export const habitActions = (
   value: Partial<
     ComponentProps<typeof HabitsActionsContext.Provider>["value"]
-  > = {}
+  > = {},
 ): Wrapper =>
   function TaskActionsWrapper(children) {
     return (
@@ -187,5 +186,5 @@ export const providers =
   ({ children }: { children: ReactNode }) =>
     [...DEFAULT_PROVIDERS, ...wrappers].reduceRight<ReactElement>(
       (acc, wrap) => wrap(acc),
-      <>{children}</>
+      <>{children}</>,
     );

@@ -10,14 +10,14 @@ import { snapCenterToCursor } from "@dnd-kit/modifiers";
 import { useTasksActions } from "./use-tasks/actions-context";
 
 export const DraggableTasksContextProvider = ({ children }: any) => {
-  const { updateTask: editTask } = useTasksActions();
+  const { update: editTask } = useTasksActions();
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
         distance: 8,
       },
-    })
+    }),
   );
 
   return (

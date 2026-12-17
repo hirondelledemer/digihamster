@@ -68,14 +68,14 @@ export interface EventFormProps {
 const EditEventForm: FC<EventFormProps> = ({ onDone, event }): JSX.Element => {
   const { data: projects } = useProjectsState();
   const { data: tasks } = useTasksState();
-  const { reorderTasksInTheEvent } = useTasksActions();
+  const { updateEventOrder } = useTasksActions();
   const { update: updateEvent } = useEventsActions();
 
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
+    }),
   );
 
   const form = useForm<FormValues>({
@@ -98,7 +98,7 @@ const EditEventForm: FC<EventFormProps> = ({ onDone, event }): JSX.Element => {
         description: data.description,
         project_id: data.project || null,
       },
-      onDone
+      onDone,
     );
   };
 
@@ -113,9 +113,9 @@ const EditEventForm: FC<EventFormProps> = ({ onDone, event }): JSX.Element => {
     const newIndex = eventTasks.findIndex((task) => task.id === over.id);
     const reordered = arrayMove(eventTasks, oldIndex, newIndex);
 
-    reorderTasksInTheEvent(
+    updateEventOrder(
       event.id,
-      reordered.map((task) => task.id)
+      reordered.map((task) => task.id),
     );
   };
 
@@ -123,7 +123,7 @@ const EditEventForm: FC<EventFormProps> = ({ onDone, event }): JSX.Element => {
     .filter((task) => task.event_id === event.id)
     .sort(
       (taskA, taskB) =>
-        (taskA.event_sort_order || 0) - (taskB.event_sort_order || 0)
+        (taskA.event_sort_order || 0) - (taskB.event_sort_order || 0),
     );
 
   return (

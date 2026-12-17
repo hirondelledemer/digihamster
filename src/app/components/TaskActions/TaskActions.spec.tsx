@@ -38,13 +38,13 @@ const renderComponent = (task: ITask) => {
     </TaskActions>,
     {
       wrapper: providers(
-        taskActions({ updateTask, deleteTask }),
+        taskActions({ update: updateTask, delete: deleteTask }),
         eventsState({ data: [DEFAULT_EVENT] }),
         relationshipsActions({
           create: createRelationship,
-        })
+        }),
       ),
-    }
+    },
   );
 
   const openMenu = () => fireEvent.contextMenu(screen.getByText("trigger"));
@@ -65,7 +65,7 @@ describe("TaskActions", () => {
       openMenu();
 
       const options = (await screen.findAllByRole("menuitem")).map(
-        (el) => el.textContent
+        (el) => el.textContent,
       );
 
       expect(options).toStrictEqual(["Complete", "Activate", "Edit", "Delete"]);
@@ -76,13 +76,13 @@ describe("TaskActions", () => {
       openMenu();
 
       fireEvent.click(
-        await screen.findByRole("menuitem", { name: "Complete" })
+        await screen.findByRole("menuitem", { name: "Complete" }),
       );
 
       expect(updateTask).toHaveBeenCalledWith(
         TASK.id,
         { status: TaskStatus.Done },
-        expect.any(Function)
+        expect.any(Function),
       );
     });
 
@@ -91,13 +91,13 @@ describe("TaskActions", () => {
       openMenu();
 
       fireEvent.click(
-        await screen.findByRole("menuitem", { name: "Activate" })
+        await screen.findByRole("menuitem", { name: "Activate" }),
       );
 
       expect(updateTask).toHaveBeenCalledWith(
         TASK.id,
         { status: TaskStatus.Doing },
-        expect.any(Function)
+        expect.any(Function),
       );
     });
   });
@@ -110,7 +110,7 @@ describe("TaskActions", () => {
       openMenu();
 
       const options = (await screen.findAllByRole("menuitem")).map(
-        (el) => el.textContent
+        (el) => el.textContent,
       );
 
       expect(options).toStrictEqual([
@@ -126,13 +126,13 @@ describe("TaskActions", () => {
       openMenu();
 
       fireEvent.click(
-        await screen.findByRole("menuitem", { name: "Deactivate" })
+        await screen.findByRole("menuitem", { name: "Deactivate" }),
       );
 
       expect(updateTask).toHaveBeenCalledWith(
         TASK.id,
         { status: TaskStatus.Todo },
-        expect.any(Function)
+        expect.any(Function),
       );
     });
   });
@@ -145,7 +145,7 @@ describe("TaskActions", () => {
       openMenu();
 
       const options = (await screen.findAllByRole("menuitem")).map(
-        (el) => el.textContent
+        (el) => el.textContent,
       );
 
       expect(options).toStrictEqual(["Undo", "Activate", "Edit", "Delete"]);
@@ -160,7 +160,7 @@ describe("TaskActions", () => {
       expect(updateTask).toHaveBeenCalledWith(
         TASK.id,
         { status: TaskStatus.Doing },
-        expect.any(Function)
+        expect.any(Function),
       );
     });
   });
@@ -173,7 +173,7 @@ describe("TaskActions", () => {
       openMenu();
 
       const options = (await screen.findAllByRole("menuitem")).map(
-        (el) => el.textContent
+        (el) => el.textContent,
       );
 
       expect(options).toStrictEqual([
@@ -189,7 +189,7 @@ describe("TaskActions", () => {
       openMenu();
 
       fireEvent.click(
-        await screen.findByRole("menuitem", { name: "Remove from event" })
+        await screen.findByRole("menuitem", { name: "Remove from event" }),
       );
 
       expect(updateTask).toHaveBeenCalledWith(TASK.id, {
@@ -210,7 +210,7 @@ describe("TaskActions", () => {
       openMenu();
 
       const options = (await screen.findAllByRole("menuitem")).map(
-        (el) => el.textContent
+        (el) => el.textContent,
       );
 
       expect(options).toContain("Move to the list");
@@ -221,7 +221,7 @@ describe("TaskActions", () => {
       openMenu();
 
       fireEvent.click(
-        await screen.findByRole("menuitem", { name: "Move to the list" })
+        await screen.findByRole("menuitem", { name: "Move to the list" }),
       );
 
       expect(updateTask).toHaveBeenCalledWith(TASK.id, {
@@ -252,7 +252,9 @@ describe("TaskActions", () => {
       openMenu();
 
       fireEvent.click(
-        await screen.findByRole("menuitem", { name: "Add to the active event" })
+        await screen.findByRole("menuitem", {
+          name: "Add to the active event",
+        }),
       );
 
       expect(createRelationship).toHaveBeenCalledWith({

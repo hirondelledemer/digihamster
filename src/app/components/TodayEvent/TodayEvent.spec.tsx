@@ -41,7 +41,7 @@ describe("TodayEvent", () => {
             <TodayEvent {...props} />
           </EventsContextProvider>
         </TasksContextProvider>
-      </ProjectsContextProvider>
+      </ProjectsContextProvider>,
     );
 
   it("should move event", async () => {
@@ -108,21 +108,21 @@ describe("TodayEvent", () => {
       {
         status: "moved",
         description: "(Moved to the 01-12)\nevent description 1",
-      }
+      },
     );
     expect(mockAxios.patch).toHaveBeenNthCalledWith(
       2,
       getTasksPath(tasks[0].id),
       {
         event_id: EVENT.id,
-      }
+      },
     );
     expect(mockAxios.patch).toHaveBeenNthCalledWith(
       3,
       getTasksPath(tasks[2].id),
       {
         event_id: EVENT.id,
-      }
+      },
     );
 
     expect(mockAxios.post).toHaveBeenCalledWith(EVENTS_PATH, {
@@ -159,7 +159,7 @@ describe("TodayEvent", () => {
       fireEvent.contextMenu(screen.getByText(TASK.title));
 
       const options = (await screen.findAllByRole("menuitem")).map(
-        (option) => option.textContent
+        (option) => option.textContent,
       );
 
       expect(options).toStrictEqual([
@@ -207,7 +207,7 @@ describe("TodayEvent", () => {
       fireEvent.contextMenu(screen.getByText(DEFAULT_PROPS.event.title));
 
       const options = (await screen.findAllByRole("menuitem")).map(
-        (option) => option.textContent
+        (option) => option.textContent,
       );
 
       expect(options).toStrictEqual([

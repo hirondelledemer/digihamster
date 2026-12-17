@@ -31,7 +31,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
 import { ITask, TaskStatus } from "@/app/utils/types/task";
 import { Card, CardHeader, CardTitle } from "../ui/card";
 import { ProjectStatus } from "@/app/utils/types/project";
-import { getProjectReorder } from "@/app/utils/projects/sort";
+import { getReorderParams } from "@/app/utils/projects/sort";
 
 const Projects: FC = (): JSX.Element => {
   const { data: projects, isLoading } = useProjectsState();
@@ -88,7 +88,7 @@ const Projects: FC = (): JSX.Element => {
     }
 
     const activeId = Number(active.id);
-    const reorder = getProjectReorder(projects, activeId, Number(over.id));
+    const reorder = getReorderParams(projects, activeId, Number(over.id));
 
     if (!reorder) {
       return;

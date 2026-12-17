@@ -8,15 +8,16 @@ import { CrudAction, CrudActionType } from "../use-crud/actions";
 import { handleApiError, handleSuccessToast } from "../use-crud/toast";
 import { now } from "../../date/now";
 import { IProject } from "../../types/project";
-import { api, CreateProjectParams, ProjectSortParams } from "./api";
+import { api, CreateProjectParams } from "./api";
 import { ProjectsExtraAction, ProjectsExtraActionType } from "./actions";
 import { projectsExtraReducer } from "./reducer";
+import { ReorderingPosition } from "@/utils/projects/sort";
 
 export interface ProjectsExtraActions {
   updateOrder(
     sortedIds: number[],
     id: number,
-    params: ProjectSortParams
+    params: ReorderingPosition,
   ): Promise<void>;
 }
 
@@ -28,7 +29,7 @@ const useExtraActions = ({
   CrudAction<IProject> | ProjectsExtraAction
 >): ProjectsExtraActions => {
   const updateOrder = useCallback(
-    async (sortedIds: number[], id: number, params: ProjectSortParams) => {
+    async (sortedIds: number[], id: number, params: ReorderingPosition) => {
       dispatch({
         type: ProjectsExtraActionType.UpdateOrder,
         payload: { sortedIds },
@@ -52,7 +53,7 @@ const useExtraActions = ({
         handleApiError(e, toast);
       }
     },
-    [dispatch, toast]
+    [dispatch, toast],
   );
 
   return useMemo(() => ({ updateOrder }), [updateOrder]);

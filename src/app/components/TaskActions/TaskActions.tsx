@@ -38,7 +38,7 @@ export const TaskActions: React.FC<TaskActionProps> = ({
   additionalActions,
 }) => {
   const [taskFormOpen, setTaskFormOpen] = useState<boolean>(false);
-  const { updateTask: editTask, deleteTask } = useTasksActions();
+  const { update: editTask, delete: deleteTask } = useTasksActions();
 
   const searchParams = useSearchParams();
   const closeTaskForm = () => setTaskFormOpen(false);
@@ -84,7 +84,7 @@ export const TaskActions: React.FC<TaskActionProps> = ({
               inset
               onClick={() =>
                 editTask(task.id, { status: TaskStatus.Doing }, () =>
-                  setTaskFormOpen(false)
+                  setTaskFormOpen(false),
                 )
               }
             >
@@ -97,7 +97,7 @@ export const TaskActions: React.FC<TaskActionProps> = ({
               inset
               onClick={() =>
                 editTask(task.id, { status: TaskStatus.Done }, () =>
-                  setTaskFormOpen(false)
+                  setTaskFormOpen(false),
                 )
               }
             >
@@ -110,7 +110,7 @@ export const TaskActions: React.FC<TaskActionProps> = ({
               inset
               onClick={() =>
                 editTask(task.id, { status: TaskStatus.Todo }, () =>
-                  setTaskFormOpen(false)
+                  setTaskFormOpen(false),
                 )
               }
             >
@@ -123,7 +123,7 @@ export const TaskActions: React.FC<TaskActionProps> = ({
               inset
               onClick={() =>
                 editTask(task.id, { status: TaskStatus.Doing }, () =>
-                  setTaskFormOpen(false)
+                  setTaskFormOpen(false),
                 )
               }
             >
