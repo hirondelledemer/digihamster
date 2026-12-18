@@ -18,6 +18,7 @@ import {
   TasksExtraActionType,
 } from "@/utils/hooks/use-tasks/actions";
 import { tasksExtraReducer } from "@/utils/hooks/use-tasks/reducer";
+import { toBackendDateTime } from "@/utils/date";
 
 export interface TasksExtraActions {
   updateProjectOrder(
@@ -111,7 +112,7 @@ export const tasksStore = createCrudStore<
   toOptimistic: (data, tempId) => ({
     id: tempId,
     project_sort_order: "",
-    created_at: now().toISOString(),
+    created_at: toBackendDateTime(now()),
     event_sort_order: null,
     activated_at: null,
     completed_at: null,

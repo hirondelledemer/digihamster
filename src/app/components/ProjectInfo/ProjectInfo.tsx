@@ -73,8 +73,11 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
     return null;
   }
 
-  const tasksToSort = tasks.filter(
-    (t) => t.project_id && t.project_id.toString() === projectId,
+  const tasksToShow = tasks.filter(
+    (t) =>
+      (t.status === TaskStatus.Todo || t.status === TaskStatus.Doing) &&
+      t.project_id &&
+      t.project_id.toString() === projectId,
   );
 
   const handleDragEnd = async (e: DragEndEvent) => {
@@ -85,7 +88,7 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
     }
 
     const activeId = Number(active.id);
-    const reorder = getReorderParams(tasksToSort, activeId, Number(over.id));
+    const reorder = getReorderParams(tasksToShow, activeId, Number(over.id));
 
     if (!reorder) {
       return;
@@ -93,10 +96,6 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
 
     updateProjectOrder(activeId, reorder.params, reorder.sortedIds);
   };
-
-  const tasksToShow = tasksToSort.filter(
-    (t) => t.status === TaskStatus.Todo || t.status === TaskStatus.Doing,
-  );
 
   return (
     <Sheet open>
@@ -138,11 +137,11 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
                 onDragEnd={handleDragEnd}
               >
                 <SortableContext
-                  items={tasksToSort}
+                  items={tasksToShow}
                   strategy={verticalListSortingStrategy}
                 >
                   <div className="flex flex-col gap-2 mt-2">
-                    {tasksToSort.map((task) => (
+                    {tasksToShow.map((task) => (
                       <SortableTaskCard key={task.id} task={task} />
                     ))}
                   </div>
