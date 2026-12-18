@@ -1,32 +1,29 @@
-import { TasksState, TasksAction, TasksActionType } from "./actions";
+import { CrudState } from "../use-crud/actions";
+import { ITask } from "../../types/task";
+import { TasksExtraAction, TasksExtraActionType } from "./actions";
 
-export function reducer(state: TasksState, action: TasksAction): TasksState {
+export function tasksExtraReducer(
+  state: CrudState<ITask>,
+  action: TasksExtraAction,
+): CrudState<ITask> {
   switch (action.type) {
-    case TasksActionType.StartLoading:
-      return { ...state, isLoading: true };
-    case TasksActionType.FinishLoading:
-      return { ...state, isLoading: false, data: action.payload.data };
-    case TasksActionType.Error:
+    case TasksExtraActionType.UpdateProjectOrder: {
+      const rank = new Map(
+        action.payload.sortedIds.map((id, index) => [id, index]),
+      );
+
+      const sorted = [...state.data].sort((a, b) => {
+        const rankA = rank.get(a.id) ?? Number.POSITIVE_INFINITY;
+        const rankB = rank.get(b.id) ?? Number.POSITIVE_INFINITY;
+        return rankA - rankB;
+      });
+
       return {
         ...state,
-        isLoading: false,
-        errorMessage: action.payload.errorMessage,
+        data: sorted,
       };
-    case TasksActionType.CreateTask:
-      return { ...state, data: [...state.data, action.payload.task] };
-    case TasksActionType.UpdateTask:
-      return {
-        ...state,
-        data: state.data.map((t) =>
-          t.id === action.payload.id ? { ...t, ...action.payload.task } : t
-        ),
-      };
-    case TasksActionType.DeleteTask:
-      return {
-        ...state,
-        data: state.data.filter((t) => t.id !== action.payload.id),
-      };
+    }
     default:
-      throw new Error("Unknown action");
+      return state;
   }
 }

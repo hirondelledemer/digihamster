@@ -17,7 +17,6 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import {
-  arrayMove,
   SortableContext,
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
@@ -35,6 +34,7 @@ import { RelationshipEntityType } from "@/app/utils/types/relationship";
 import { Attachment } from "../molecules/attachments/Attachment";
 import { EventCard } from "../molecules/events/EventCard";
 import { useEventsByProject } from "@/app/utils/hooks/use-events/selectors";
+import { getReorderParams } from "@/utils/projects/sort";
 
 export interface ProjectInfoProps {
   testId?: string;
@@ -44,7 +44,7 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
   const searchParams = useSearchParams();
   const setParams = useSetSearchParams();
   const [allowSorting, setAllowSorting] = useState<boolean>(false);
-  const { reorderTasksInTheProject } = useTasksActions();
+  const { updateProjectOrder } = useTasksActions();
 
   const projectId = searchParams.get("projectId"); // TODO: convert to number
 
@@ -54,7 +54,7 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
   });
 
   const attachmentRelationships = relationships.filter(
-    (r) => r.target_type === RelationshipEntityType.Attachment
+    (r) => r.target_type === RelationshipEntityType.Attachment,
   );
 
   const { data: tasks } = useTasksState();
@@ -66,39 +66,36 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
+    }),
   );
 
   if (!selectedProject) {
     return null;
   }
 
-  const handleDragEnd = (e: DragEndEvent) => {
+  const handleDragEnd = async (e: DragEndEvent) => {
     const { active, over } = e;
 
-    if (!over || active.id === over.id) {
+    if (!over) {
       return;
     }
 
-    const oldIndex = tasksToSort.findIndex((task) => task.id === active.id);
-    const newIndex = tasksToSort.findIndex((task) => task.id === over.id);
-    const reordered = arrayMove(tasksToSort, oldIndex, newIndex);
+    const activeId = Number(active.id);
+    const reorder = getReorderParams(tasks, activeId, Number(over.id));
 
-    reorderTasksInTheProject(
-      Number(projectId),
-      reordered.map((task) => task.id)
-    );
+    if (!reorder) {
+      return;
+    }
+
+    updateProjectOrder(reorder.sortedIds, activeId, reorder.params);
   };
 
-  const tasksToSort = tasks
-    .filter((t) => t.project_id && t.project_id.toString() === projectId)
-    .sort(
-      (taskA, taskB) =>
-        (taskA.project_sort_order || 0) - (taskB.project_sort_order || 0)
-    );
+  const tasksToSort = tasks.filter(
+    (t) => t.project_id && t.project_id.toString() === projectId,
+  );
 
   const tasksToShow = tasksToSort.filter(
-    (t) => t.status === TaskStatus.Todo || t.status === TaskStatus.Doing
+    (t) => t.status === TaskStatus.Todo || t.status === TaskStatus.Doing,
   );
 
   return (

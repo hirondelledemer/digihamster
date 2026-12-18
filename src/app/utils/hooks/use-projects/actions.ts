@@ -1,7 +1,3 @@
-/**
- * Only the actions `crudReducer` does not already own live here — create,
- * update and delete come from `../use-crud/actions`.
- */
 export enum ProjectsExtraActionType {
   UpdateOrder = "UPDATE_ORDER",
 }

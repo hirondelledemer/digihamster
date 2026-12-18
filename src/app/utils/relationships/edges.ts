@@ -183,7 +183,13 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
       RelationshipEntityType.Project,
       RelationshipEntityType.Attachment,
     ],
-    secondary: [RelationshipEntityType.Person],
+    // added: a project is `at` a place like everything else is - without
+    // these two the link could be made and never shown from this end
+    secondary: [
+      RelationshipEntityType.Person,
+      RelationshipEntityType.Location,
+      RelationshipEntityType.TimeSpace,
+    ],
   },
   [RelationshipEntityType.Location]: {
     nests: true,

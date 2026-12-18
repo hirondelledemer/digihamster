@@ -43,11 +43,11 @@ describe("useCompleteEvent", () => {
           <TasksStateContext.Provider value={{ data: tasks, isLoading: false }}>
             <TasksActionsContext.Provider
               value={{
-                createTask: jest.fn(),
-                updateTask: updateTaskMock,
-                deleteTask: jest.fn(),
-                reorderTasksInTheProject: jest.fn(),
-                reorderTasksInTheEvent: jest.fn(),
+                create: jest.fn(),
+                update: updateTaskMock,
+                delete: jest.fn(),
+                updateProjectOrder: jest.fn(),
+                updateEventOrder: jest.fn(),
               }}
             >
               <NotesActionsContext.Provider

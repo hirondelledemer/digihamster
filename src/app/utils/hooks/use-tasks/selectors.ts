@@ -9,7 +9,7 @@ export const useActiveTasks = (): ITask[] => {
 
   return data.filter(
     (task) =>
-      task.status === TaskStatus.Doing || task.status === TaskStatus.Todo
+      task.status === TaskStatus.Doing || task.status === TaskStatus.Todo,
   );
 };
 
@@ -27,17 +27,11 @@ export const useTasksForProject = (projectId: number): ITask[] => {
 
 export const useActiveTasksForProject = (projectId: number): ITask[] => {
   const { data } = useTasksState();
-  const sortedTasks = data
-    .filter(
-      (t) =>
-        t.project_id === projectId &&
-        (t.status === TaskStatus.Doing || t.status === TaskStatus.Todo)
-    )
-    .sort(
-      (taskA, taskB) =>
-        (taskA.project_sort_order || 0) - (taskB.project_sort_order || 0) // TODO: export sorting
-    );
-
+  const sortedTasks = data.filter(
+    (t) =>
+      t.project_id === projectId &&
+      (t.status === TaskStatus.Doing || t.status === TaskStatus.Todo),
+  );
   return sortedTasks;
 };
 
@@ -45,16 +39,11 @@ export const useFirstTaskForTheProjects = (projectIds: number[]): ITask[] => {
   const { data } = useTasksState(); // TODO: rename
 
   return projectIds.map((projectId) => {
-    return data
-      .filter(
-        (t) =>
-          t.project_id === projectId &&
-          (t.status === TaskStatus.Doing || t.status === TaskStatus.Todo)
-      )
-      .sort(
-        (taskA, taskB) =>
-          (taskA.project_sort_order || 0) - (taskB.project_sort_order || 0) // TODO: export and also this exists in taskinfo
-      )[0];
+    return data.filter(
+      (t) =>
+        t.project_id === projectId &&
+        (t.status === TaskStatus.Doing || t.status === TaskStatus.Todo),
+    )[0];
   });
 };
 

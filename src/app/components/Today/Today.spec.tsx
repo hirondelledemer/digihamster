@@ -10,7 +10,12 @@ import { DndContext } from "@dnd-kit/core";
 import { addHours } from "date-fns";
 import mockAxios from "jest-mock-axios";
 
-jest.mock("next/navigation");
+jest.mock("next/navigation", () => ({
+  ...jest.requireActual("next/navigation"),
+  useSearchParams: () => ({
+    get: jest.fn(),
+  }),
+}));
 jest.mock("../../utils/date/now");
 
 describe("Today", () => {
@@ -81,7 +86,7 @@ describe("Today", () => {
             </DndContext>
           </EventsContextProvider>
         </TasksContextProvider>
-      </ProjectsContextProvider>
+      </ProjectsContextProvider>,
     );
 
   it("should show all events", () => {
@@ -130,7 +135,7 @@ describe("Today", () => {
       const entries = screen.getAllByTestId("today-event-container");
 
       await userEvent.keyboard(
-        "[ArrowDown][ArrowUp][ArrowUp][ArrowUp][ArrowUp][ArrowUp]"
+        "[ArrowDown][ArrowUp][ArrowUp][ArrowUp][ArrowUp][ArrowUp]",
       );
 
       expect(entries[0]).toHaveClass("bg-muted");
@@ -144,7 +149,7 @@ describe("Today", () => {
       const entries = screen.getAllByTestId("today-event-container");
 
       await userEvent.keyboard(
-        "[ArrowDown][ArrowDown][ArrowDown][ArrowDown][ArrowDown][ArrowDown]"
+        "[ArrowDown][ArrowDown][ArrowDown][ArrowDown][ArrowDown][ArrowDown]",
       );
 
       expect(entries[0]).not.toHaveClass("bg-muted");

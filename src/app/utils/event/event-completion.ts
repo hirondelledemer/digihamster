@@ -11,7 +11,7 @@ import { useTasksByIds } from "../hooks/use-tasks/selectors";
 
 export const useCompleteEvent = (event: IEvent) => {
   const { update: updateEvent } = useEventsActions();
-  const { updateTask } = useTasksActions();
+  const { update: updateTask } = useTasksActions();
   const { create: createRelationship } = useRelationshipsActions();
   const { create: createNote } = useNotesActions();
 
@@ -21,7 +21,7 @@ export const useCompleteEvent = (event: IEvent) => {
   });
 
   const relatedTasksEdges = relationships.filter(
-    (r) => r.target_type === RelationshipEntityType.Task
+    (r) => r.target_type === RelationshipEntityType.Task,
   );
   const taskIds = relatedTasksEdges.map((r) => r.target_id);
 
@@ -45,7 +45,7 @@ export const useCompleteEvent = (event: IEvent) => {
                 {
                   text: `activated after "${event.title}" (on ${format(
                     event.start_at,
-                    "MMM d"
+                    "MMM d",
                   )}) was completed`,
                   type: "text",
                 },

@@ -51,6 +51,9 @@ jest.mock("next/navigation", () => ({
     replace: jest.fn(),
     push: routerPushSpy,
   }),
+  useSearchParams: () => ({
+    get: jest.fn(),
+  }),
 }));
 
 const EVENT = generateEvent(1);
@@ -96,7 +99,7 @@ const Providers: FC<{ children: ReactNode }> = ({ children }) => (
       (tree, Provider) => (
         <Provider>{tree}</Provider>
       ),
-      children
+      children,
     )}
   </>
 );
@@ -151,18 +154,18 @@ describe("CalendarEvent", () => {
         <DndContext>
           <CalendarEvent {...props} />
         </DndContext>
-      </Providers>
+      </Providers>,
     );
 
     const responses = fixtures(state);
 
     await waitFor(() =>
-      expect(mockAxios.queue().length).toBeGreaterThanOrEqual(responses.length)
+      expect(mockAxios.queue().length).toBeGreaterThanOrEqual(responses.length),
     );
 
     await act(async () => {
       responses.forEach(({ url, data }) =>
-        mockAxios.mockResponseFor({ url }, { data })
+        mockAxios.mockResponseFor({ url }, { data }),
       );
     });
   };
@@ -180,7 +183,7 @@ describe("CalendarEvent", () => {
 
   const getMenuOptions = async () =>
     (await screen.findAllByRole("menuitem")).map(
-      (option) => option.textContent
+      (option) => option.textContent,
     );
 
   describe("content", () => {
@@ -205,7 +208,7 @@ describe("CalendarEvent", () => {
 
       expect(routerPushSpy).toHaveBeenCalledWith(
         `/?eventId=${EVENT.id}`,
-        undefined
+        undefined,
       );
     });
   });
@@ -292,7 +295,7 @@ describe("CalendarEvent", () => {
 
       fireEvent.contextMenu(screen.getByText(EVENT.title));
       fireEvent.click(
-        await screen.findByRole("menuitem", { name: "Complete" })
+        await screen.findByRole("menuitem", { name: "Complete" }),
       );
 
       expect(mockAxios.patch).toHaveBeenCalledWith(getEventsPath(EVENT.id), {

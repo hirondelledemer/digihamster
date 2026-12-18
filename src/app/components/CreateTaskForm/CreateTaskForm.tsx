@@ -11,6 +11,7 @@ import { toBackendDateTime } from "@/app/utils/date/date";
 import { addDays } from "date-fns";
 import { useTasksActions } from "@/app/utils/hooks/use-tasks/actions-context";
 import { CreateTaskParams } from "@/app/utils/hooks/use-tasks/api";
+import { TaskStatus } from "@/utils/types/task";
 
 export interface CreateTaskFormProps {
   testId?: string;
@@ -44,7 +45,7 @@ const CreateTaskForm: FC<CreateTaskFormProps> = ({
   projectId,
   eventId,
 }): JSX.Element => {
-  const { createTask: createNewTask } = useTasksActions();
+  const { create: createNewTask } = useTasksActions();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(FormSchema),
@@ -79,8 +80,10 @@ const CreateTaskForm: FC<CreateTaskFormProps> = ({
       title: values.description.title,
       description: values.description.textContent,
       project_id: projectId || Number(values.description.projectId),
-      event_id: eventId,
-      status: values.description.params.includes("active") ? "doing" : "todo",
+      event_id: eventId || null,
+      status: values.description.params.includes("active")
+        ? TaskStatus.Doing
+        : TaskStatus.Todo,
       deadline: getDeadline(values.description.params),
     };
 

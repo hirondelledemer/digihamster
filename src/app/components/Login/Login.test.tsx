@@ -34,10 +34,13 @@ describe("Login", () => {
       fireEvent.click(loginButton);
 
       await waitFor(() => {
-        expect(mockAxios.post).toHaveBeenCalledWith("/api/users/login", {
-          email: "test@test.com",
-          password: "password",
-        });
+        expect(mockAxios.post).toHaveBeenCalledWith(
+          "https://digihamster-api.duckdns.org/auth/login",
+          {
+            email: "test@test.com",
+            password: "password",
+          },
+        );
       });
     });
   });
@@ -78,10 +81,13 @@ describe("Login", () => {
         fireEvent.click(loginButton);
 
         await waitFor(() => {
-          expect(mockAxios.post).toHaveBeenCalledWith("/api/users/login", {
-            email: "test@test.com",
-            password: "password",
-          });
+          expect(mockAxios.post).toHaveBeenCalledWith(
+            "https://digihamster-api.duckdns.org/auth/login",
+            {
+              email: "test@test.com",
+              password: "password",
+            },
+          );
         });
         const error = screen.getByText("server error");
         expect(error).toBeInTheDocument();

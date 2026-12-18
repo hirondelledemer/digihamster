@@ -119,7 +119,7 @@ export const Planner: FunctionComponent<PlannerProps> = ({ view }) => {
 
   //todo: check editing of deadline tasks
   const { data: tasksData } = useTasksState(); //todo this is fetching all the tasks. fetch only tasks with deadline
-  const { updateTask: editTask } = useTasksActions(); //todo this is fetching all the tasks. fetch only tasks with deadline
+  const { update: editTask } = useTasksActions(); //todo this is fetching all the tasks. fetch only tasks with deadline
 
   const eventsResolved = eventsData.map<CalendarEventEntry>((event) => {
     return {
@@ -169,7 +169,7 @@ export const Planner: FunctionComponent<PlannerProps> = ({ view }) => {
       (entry) =>
         !entry.dt_txt.includes("03:00:00") &&
         !entry.dt_txt.includes("00:00:00") &&
-        !entry.dt_txt.includes("06:00:00")
+        !entry.dt_txt.includes("06:00:00"),
     )
     .map<CalendarWeatherEntry>((entry) => ({
       start: new Date(entry.dt_txt),
@@ -208,7 +208,7 @@ export const Planner: FunctionComponent<PlannerProps> = ({ view }) => {
           }).length;
 
       cycleData?.filter((i) =>
-        isWithinInterval(date, interval(i.start_date, i.end_date))
+        isWithinInterval(date, interval(i.start_date, i.end_date)),
       );
 
       if (isSameDay(date, now())) {
@@ -228,7 +228,7 @@ export const Planner: FunctionComponent<PlannerProps> = ({ view }) => {
         },
       };
     },
-    [cycleData]
+    [cycleData],
   );
 
   const { views } = useMemo(
@@ -241,7 +241,7 @@ export const Planner: FunctionComponent<PlannerProps> = ({ view }) => {
         day: true,
       },
     }),
-    []
+    [],
   );
 
   const customEvent = ({ event }: { event: CalendarEventType }) => {
@@ -342,7 +342,7 @@ export const Planner: FunctionComponent<PlannerProps> = ({ view }) => {
         min={dates.add(
           dates.startOf(new Date(2015, 17, 1), "day"),
           +8,
-          "hours"
+          "hours",
         )}
         views={views}
         dayPropGetter={customDayPropGetter} // TODO: this is special because it colors days depending on the cycle and wheather day is today or not.
