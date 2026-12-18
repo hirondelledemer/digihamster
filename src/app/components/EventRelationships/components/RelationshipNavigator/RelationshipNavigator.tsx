@@ -17,7 +17,7 @@ export const RelationshipNavigator: FC<RelationshipNavigatorProps> = ({
   day,
 }) => {
   return (
-    <div className="flex">
+    <div className="flex w-full">
       <RelationshipNavigatorContextProvider
         key={`${entityType}-${entityId}`}
         initialItem={{ id: entityId, type: entityType }}

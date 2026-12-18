@@ -20,8 +20,8 @@ export const RelationshipPanel: FC<{
   }
 
   return (
-    <div className="flex">
-      <div key="primary">
+    <div className="flex w-full">
+      <div key="primary" className="w-full">
         <NavigatorPath />
         <div className="mb-4 flex gap-2">
           {entities.map((e, idx) => {
