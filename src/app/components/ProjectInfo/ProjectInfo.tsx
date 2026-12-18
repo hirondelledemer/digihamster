@@ -73,6 +73,10 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
     return null;
   }
 
+  const tasksToSort = tasks.filter(
+    (t) => t.project_id && t.project_id.toString() === projectId,
+  );
+
   const handleDragEnd = async (e: DragEndEvent) => {
     const { active, over } = e;
 
@@ -81,7 +85,7 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
     }
 
     const activeId = Number(active.id);
-    const reorder = getReorderParams(tasks, activeId, Number(over.id));
+    const reorder = getReorderParams(tasksToSort, activeId, Number(over.id));
 
     if (!reorder) {
       return;
@@ -89,10 +93,6 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
 
     updateProjectOrder(reorder.sortedIds, activeId, reorder.params);
   };
-
-  const tasksToSort = tasks.filter(
-    (t) => t.project_id && t.project_id.toString() === projectId,
-  );
 
   const tasksToShow = tasksToSort.filter(
     (t) => t.status === TaskStatus.Todo || t.status === TaskStatus.Doing,
