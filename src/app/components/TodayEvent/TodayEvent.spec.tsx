@@ -174,6 +174,8 @@ describe("TodayEvent", () => {
         "Activate",
         "Edit",
         "Move to the list",
+        "Send to the top",
+        "Send to the bottom",
         "Delete",
       ]);
     });

@@ -11,6 +11,8 @@ import TaskFormModal from "../TaskFormModal";
 import { useTasksActions } from "@/app/utils/hooks/use-tasks/actions-context";
 import { AdditionalAction, AdditionalActions } from "../AdditionalActions";
 import {
+  IconArrowBarToDown,
+  IconArrowBarToUp,
   IconBackspace,
   IconCalendarCancel,
   IconCalendarPlus,
@@ -38,7 +40,11 @@ export const TaskActions: React.FC<TaskActionProps> = ({
   additionalActions,
 }) => {
   const [taskFormOpen, setTaskFormOpen] = useState<boolean>(false);
-  const { update: editTask, delete: deleteTask } = useTasksActions();
+  const {
+    update: editTask,
+    delete: deleteTask,
+    updateProjectOrder,
+  } = useTasksActions();
 
   const searchParams = useSearchParams();
   const closeTaskForm = () => setTaskFormOpen(false);
@@ -157,6 +163,21 @@ export const TaskActions: React.FC<TaskActionProps> = ({
               Move to the list
             </ContextMenuItem>
           )}
+          <ContextMenuSeparator />
+          <ContextMenuItem
+            inset
+            onClick={() => updateProjectOrder(task.id, { to: "top" })}
+          >
+            <IconArrowBarToUp />
+            Send to the top
+          </ContextMenuItem>
+          <ContextMenuItem
+            inset
+            onClick={() => updateProjectOrder(task.id, { to: "bottom" })}
+          >
+            <IconArrowBarToDown />
+            Send to the bottom
+          </ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuItem
             onClick={() => deleteTask(task.id)}

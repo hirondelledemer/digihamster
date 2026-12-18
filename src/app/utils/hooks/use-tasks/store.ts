@@ -21,9 +21,9 @@ import { tasksExtraReducer } from "@/utils/hooks/use-tasks/reducer";
 
 export interface TasksExtraActions {
   updateProjectOrder(
-    sortedIds: number[],
     id: number,
     params: TaskSortParams,
+    sortedIds?: number[],
   ): Promise<void>;
   updateEventOrder(eventId: number, sortedIds: number[]): Promise<void>;
 }
@@ -36,11 +36,21 @@ const useExtraActions = ({
   CrudAction<ITask> | TasksExtraAction
 >): TasksExtraActions => {
   const updateProjectOrder = useCallback(
-    async (sortedIds: number[], id: number, params: TaskSortParams) => {
-      dispatch({
-        type: TasksExtraActionType.UpdateProjectOrder,
-        payload: { sortedIds },
-      });
+    async (id: number, params: TaskSortParams, sortedIds: number[] = []) => {
+      if ("to" in params) {
+        dispatch({
+          type:
+            params.to === "top"
+              ? TasksExtraActionType.SendToTheTop
+              : TasksExtraActionType.SendToTheBottom,
+          payload: { id },
+        });
+      } else {
+        dispatch({
+          type: TasksExtraActionType.UpdateProjectOrder,
+          payload: { sortedIds },
+        });
+      }
 
       try {
         await api.reorderTasksInTheProject(id, params);
