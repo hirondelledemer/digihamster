@@ -96,9 +96,9 @@ describe("use-projects selectors", () => {
       });
 
       expect(result.current).toStrictEqual({
-        dimmed: "color-mix(in srgb, #ff0000 10%, transparent)",
+        dimmed: "color-mix(in srgb, #ff0000 30%, transparent)",
         main: "#ff0000",
-        solid: "color-mix(in srgb, #ff0000 10%, hsl(var(--card)))",
+        solid: "color-mix(in srgb, #ff0000 30%, hsl(var(--card)))",
       });
     });
 
@@ -109,7 +109,11 @@ describe("use-projects selectors", () => {
         wrapper: wrapper([work, home]),
       });
 
-      expect(result.current).toStrictEqual({ dimmed: "", main: "", solid: "" });
+      expect(result.current).toStrictEqual({
+        dimmed: "color-mix(in srgb, #fff 30%, transparent)",
+        main: "#fff",
+        solid: "color-mix(in srgb, #fff 30%, hsl(var(--card)))",
+      });
     });
   });
 });

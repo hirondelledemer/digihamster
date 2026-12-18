@@ -12,6 +12,7 @@ import { useEventScheduling } from "@/app/components/EventRelationships/use-even
 import { RelatedEntity } from "../RelatedEntity";
 import { matchesView } from "@/app/utils/relationships/edges";
 import { RelatedEntityVariant } from "../RelatedEntity/RelatedEntity";
+import { TaskStatus } from "@/utils/types/task";
 
 export const RelatedTask: FC<{
   id: number;
@@ -24,12 +25,12 @@ export const RelatedTask: FC<{
   parent?: EntityRef | null;
 }> = ({ id, variant, related = [], summary = [], parent }) => {
   const task = useTaskById(id);
-  const { main: color } = useTaskProjectColor(task);
+  const { main: color, dimmed: dimmedColor } = useTaskProjectColor(task);
   const { setActiveEntity, entities } = useNavigator();
   const { showScheduled } = useEventScheduling(
     RelationshipEntityType.Task,
     id,
-    parent
+    parent,
   );
 
   const selectEntity = () =>
@@ -46,7 +47,7 @@ export const RelatedTask: FC<{
     return (
       <IconCheckbox
         size={24}
-        color={color || "#fff"}
+        color={task.status === TaskStatus.Done ? dimmedColor : color}
         aria-label={task.title}
         className="cursor-pointer"
         onClick={selectEntity}
@@ -60,7 +61,7 @@ export const RelatedTask: FC<{
         className="flex flex-col items-center gap-1"
         style={{
           border: !!entities.find(
-            (e) => e.id === id && e.type === RelationshipEntityType.Task
+            (e) => e.id === id && e.type === RelationshipEntityType.Task,
           )
             ? `1px solid ${color}`
             : "#fff",
@@ -68,7 +69,7 @@ export const RelatedTask: FC<{
       >
         <IconCheckbox
           size={24}
-          color={color || "#fff"}
+          color={task.status === TaskStatus.Done ? dimmedColor : color}
           aria-label={task.title}
           className="cursor-pointer"
           onClick={selectEntity}
@@ -89,8 +90,8 @@ export const RelatedTask: FC<{
             matchesView(
               RelationshipEntityType.Task,
               child.entity.type,
-              "primary"
-            )
+              "primary",
+            ),
           )
           .map((child) => (
             <div key={child.edge?.id ?? child.entity.id}>
@@ -104,8 +105,8 @@ export const RelatedTask: FC<{
             matchesView(
               RelationshipEntityType.Task,
               child.entity.type,
-              "secondary"
-            )
+              "secondary",
+            ),
           )
           .map((child) => (
             <div key={child.edge?.id ?? child.entity.id}>

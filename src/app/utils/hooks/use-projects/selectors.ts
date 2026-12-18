@@ -7,7 +7,7 @@ import { useRelationshipsState } from "../use-relationships/state-context";
 import { useProjectsState } from "./state-context";
 
 export const useProjectById = (
-  id: number | null | undefined
+  id: number | null | undefined,
 ): IProject | null => {
   const { data } = useProjectsState();
 
@@ -28,7 +28,7 @@ const EMPTY_COLOR: IProjectColor = { main: "", dimmed: "", solid: "" };
 
 const toProjectColor = (
   color: string | undefined,
-  tint: number
+  tint: number,
 ): IProjectColor =>
   color
     ? {
@@ -39,14 +39,14 @@ const toProjectColor = (
     : EMPTY_COLOR;
 
 export const useTaskProjectColor = (task: ITask | null): IProjectColor =>
-  toProjectColor(useTaskProject(task)?.color, 10);
+  toProjectColor(useTaskProject(task)?.color || "#fff", 30);
 
 /** events are tinted stronger than tasks, they are the larger surface */
 export const useEventProjectColor = (event: IEvent | null): IProjectColor =>
   toProjectColor(useEventProject(event)?.color, 20);
 
 export const useProjectsForTheEventByLocation = (
-  eventId: number
+  eventId: number,
 ): IProject[] => {
   const { data: projects, isLoading: isProjectsLoading } = useProjectsState();
   const { data: relationships, isLoading: isRelationshipsLoading } =
@@ -65,7 +65,7 @@ export const useProjectsForTheEventByLocation = (
     .filter(
       (r) =>
         r.source_id === eventId &&
-        r.target_type === RelationshipEntityType.Location
+        r.target_type === RelationshipEntityType.Location,
     )
     .map((r) => r.target_id);
 
@@ -74,7 +74,7 @@ export const useProjectsForTheEventByLocation = (
       (r) =>
         r.source_type === RelationshipEntityType.Project &&
         r.target_type === RelationshipEntityType.Location &&
-        eventLocationIds.includes(r.target_id)
+        eventLocationIds.includes(r.target_id),
     )
     .map((r) => r.source_id);
 

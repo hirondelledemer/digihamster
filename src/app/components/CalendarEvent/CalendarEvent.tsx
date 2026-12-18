@@ -102,7 +102,7 @@ const CalendarEvent: FC<CalendarEventProps> = ({
   // compact chips only, so there is nothing below the first level to walk
   const { children: related } = useRelationshipTree(
     { id: event.resource.id, type: RelationshipEntityType.Event },
-    { depth: 1, on: event.start }
+    { depth: 1, on: event.start },
   );
 
   const status = STATUS_STYLES[event.resource.event.status];
@@ -180,7 +180,7 @@ const CalendarEvent: FC<CalendarEventProps> = ({
         // with everything else and the selection would not be visible
         status && !isSelected && INACTIVE,
         isOutlined &&
-          (isSelected ? "bg-[var(--event-surface)]" : OUTLINE_SURFACE)
+          (isSelected ? "bg-[var(--event-surface)]" : OUTLINE_SURFACE),
       )}
       onClick={() =>
         router.push(`/?eventId=${event.resource.event.id}`, undefined)
