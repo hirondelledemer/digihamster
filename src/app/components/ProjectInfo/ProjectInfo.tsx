@@ -91,7 +91,7 @@ export const ProjectInfo: FC<ProjectInfoProps> = (): JSX.Element | null => {
       return;
     }
 
-    updateProjectOrder(reorder.sortedIds, activeId, reorder.params);
+    updateProjectOrder(activeId, reorder.params, reorder.sortedIds);
   };
 
   const tasksToShow = tasksToSort.filter(

@@ -29,6 +29,7 @@ const DEFAULT_EVENT = generateEvent();
 
 const renderComponent = (task: ITask) => {
   const updateTask = jest.fn();
+  const updateTaskPosition = jest.fn();
   const deleteTask = jest.fn();
   const createRelationship = jest.fn();
 
@@ -38,7 +39,11 @@ const renderComponent = (task: ITask) => {
     </TaskActions>,
     {
       wrapper: providers(
-        taskActions({ update: updateTask, delete: deleteTask }),
+        taskActions({
+          update: updateTask,
+          delete: deleteTask,
+          updateProjectOrder: updateTaskPosition,
+        }),
         eventsState({ data: [DEFAULT_EVENT] }),
         relationshipsActions({
           create: createRelationship,
@@ -49,7 +54,13 @@ const renderComponent = (task: ITask) => {
 
   const openMenu = () => fireEvent.contextMenu(screen.getByText("trigger"));
 
-  return { updateTask, deleteTask, openMenu, createRelationship };
+  return {
+    updateTask,
+    deleteTask,
+    openMenu,
+    createRelationship,
+    updateTaskPosition,
+  };
 };
 
 describe("TaskActions", () => {
@@ -68,7 +79,14 @@ describe("TaskActions", () => {
         (el) => el.textContent,
       );
 
-      expect(options).toStrictEqual(["Complete", "Activate", "Edit", "Delete"]);
+      expect(options).toStrictEqual([
+        "Complete",
+        "Activate",
+        "Edit",
+        "Send to the top",
+        "Send to the bottom",
+        "Delete",
+      ]);
     });
 
     it("should complete the task", async () => {
@@ -100,6 +118,30 @@ describe("TaskActions", () => {
         expect.any(Function),
       );
     });
+
+    it("should send task to the top", async () => {
+      const { openMenu, updateTaskPosition } = renderComponent(TASK);
+      openMenu();
+
+      fireEvent.click(
+        await screen.findByRole("menuitem", { name: "Send to the top" }),
+      );
+
+      expect(updateTaskPosition).toHaveBeenCalledWith(TASK.id, { to: "top" });
+    });
+
+    it("should send task to the bottom", async () => {
+      const { openMenu, updateTaskPosition } = renderComponent(TASK);
+      openMenu();
+
+      fireEvent.click(
+        await screen.findByRole("menuitem", { name: "Send to the bottom" }),
+      );
+
+      expect(updateTaskPosition).toHaveBeenCalledWith(TASK.id, {
+        to: "bottom",
+      });
+    });
   });
 
   describe("doing task (no event, no deadline)", () => {
@@ -117,6 +159,8 @@ describe("TaskActions", () => {
         "Complete",
         "Deactivate",
         "Edit",
+        "Send to the top",
+        "Send to the bottom",
         "Delete",
       ]);
     });
@@ -148,7 +192,14 @@ describe("TaskActions", () => {
         (el) => el.textContent,
       );
 
-      expect(options).toStrictEqual(["Undo", "Activate", "Edit", "Delete"]);
+      expect(options).toStrictEqual([
+        "Undo",
+        "Activate",
+        "Edit",
+        "Send to the top",
+        "Send to the bottom",
+        "Delete",
+      ]);
     });
 
     it("should undo the task", async () => {
@@ -180,6 +231,8 @@ describe("TaskActions", () => {
         "Complete",
         "Edit",
         "Remove from event",
+        "Send to the top",
+        "Send to the bottom",
         "Delete",
       ]);
     });

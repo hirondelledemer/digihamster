@@ -1,6 +1,7 @@
 import { CrudState } from "../use-crud/actions";
 import { ITask } from "../../types/task";
 import { TasksExtraAction, TasksExtraActionType } from "./actions";
+import { arrayMove } from "@dnd-kit/sortable";
 
 export function tasksExtraReducer(
   state: CrudState<ITask>,
@@ -21,6 +22,32 @@ export function tasksExtraReducer(
       return {
         ...state,
         data: sorted,
+      };
+    }
+    case TasksExtraActionType.SendToTheTop: {
+      const oldIndex = state.data.findIndex(
+        (task) => task.id === action.payload.id,
+      );
+      const newIndex = 0;
+
+      const reordered = arrayMove(state.data, oldIndex, newIndex);
+
+      return {
+        ...state,
+        data: reordered,
+      };
+    }
+    case TasksExtraActionType.SendToTheBottom: {
+      const oldIndex = state.data.findIndex(
+        (task) => task.id === action.payload.id,
+      );
+      const newIndex = state.data.length - 1;
+
+      const reordered = arrayMove(state.data, oldIndex, newIndex);
+
+      return {
+        ...state,
+        data: reordered,
       };
     }
     default:
