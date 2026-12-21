@@ -16,6 +16,7 @@ import {
   HOME,
   PROJECTS,
   TIME_SPACES,
+  WEEK,
   WIKI,
 } from "@/app/utils/consts/routes";
 import { DialogTitle } from "@radix-ui/react-dialog";
@@ -81,6 +82,10 @@ const CommandTool: FC<CommandToolProps> = (): JSX.Element => {
     router.push(WIKI);
   }, [router]);
 
+  const goToWeek = useCallback(() => {
+    router.push(WEEK);
+  }, [router]);
+
   const close = () => {
     setTaskFormOpen({ open: false, taskIsActive: false });
     setOpen(false);
@@ -135,6 +140,7 @@ const CommandTool: FC<CommandToolProps> = (): JSX.Element => {
           <CommandGroup heading="Go to">
             <CommandItem onSelect={goToHome}>/home</CommandItem>
             <CommandItem onSelect={gotToProjects}>/projects</CommandItem>
+            <CommandItem onSelect={goToWeek}>/week</CommandItem>
             <CommandItem onSelect={goToHabits}>/habits</CommandItem>
             <CommandItem onSelect={goToTimeSpace}>/time-spaces</CommandItem>
             <CommandItem onSelect={gotToWiki}>/wiki</CommandItem>

@@ -9,6 +9,7 @@ import {
 } from "@/app/utils/hooks/use-events/selectors";
 import { IEvent } from "@/app/utils/types/event";
 import { QUERY_KEYS } from "@/app/utils/url/constants";
+import { useSetSearchParams } from "@/utils/url/search-params";
 
 /**
  * The event the panels are looking at, defaulting to whatever is happening
@@ -25,12 +26,13 @@ export const useSelectedEvent = (): IEvent | null => {
   const currentEvent = useCurrentEvent();
   const searchParams = useSearchParams();
   const router = useRouter();
+  const setParams = useSetSearchParams();
 
   const selectedEventId = searchParams.get(QUERY_KEYS.eventId);
 
   useEffect(() => {
     if (!selectedEventId && currentEvent) {
-      router.replace(`/?eventId=${currentEvent.id}`, undefined);
+      setParams(QUERY_KEYS.eventId, currentEvent.id.toString());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router, currentEvent]);
