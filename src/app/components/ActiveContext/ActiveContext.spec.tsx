@@ -18,7 +18,7 @@ jest.mock("next/navigation", () => ({
 }));
 
 jest.mock("@/app/utils/url/search-params", () => ({
-  useSetSearchParams: jest.fn(() => jest.fn()), // Mocks the hook returning a setter function
+  useSetSearchParams: jest.fn(() => jest.fn()),
 }));
 
 import { useSetSearchParams } from "@/app/utils/url/search-params";
@@ -57,7 +57,7 @@ describe("ActiveContext", () => {
         renderComponent([EVENT]);
 
         expect(screen.getByTestId(eventTitleTestId)).toHaveTextContent(
-          EVENT.title
+          EVENT.title,
         );
       });
 
@@ -90,7 +90,7 @@ describe("ActiveContext", () => {
         renderComponent([CURRENT_EVENT]);
 
         expect(screen.getByTestId(eventTitleTestId)).toHaveTextContent(
-          CURRENT_EVENT.title
+          CURRENT_EVENT.title,
         );
       });
     });

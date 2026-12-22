@@ -43,17 +43,16 @@ import {
 import { addHours } from "date-fns";
 import { DndContext } from "@dnd-kit/core";
 import { TooltipProvider } from "../ui/tooltip";
+import { QUERY_KEYS } from "@/app/utils/url/constants";
 
-const routerPushSpy = jest.fn();
+const setParamsSpy = jest.fn();
 jest.mock("next/navigation", () => ({
   ...jest.requireActual("next/navigation"),
-  useRouter: () => ({
-    replace: jest.fn(),
-    push: routerPushSpy,
-  }),
-  useSearchParams: () => ({
-    get: jest.fn(),
-  }),
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+jest.mock("@/app/utils/url/search-params", () => ({
+  useSetSearchParams: () => setParamsSpy,
 }));
 
 const EVENT = generateEvent(1);
@@ -126,7 +125,7 @@ describe("CalendarEvent", () => {
 
   afterEach(() => {
     mockAxios.reset();
-    routerPushSpy.mockReset();
+    setParamsSpy.mockReset();
   });
 
   /**
@@ -206,9 +205,9 @@ describe("CalendarEvent", () => {
 
       fireEvent.click(screen.getByText(EVENT.title));
 
-      expect(routerPushSpy).toHaveBeenCalledWith(
-        `/?eventId=${EVENT.id}`,
-        undefined,
+      expect(setParamsSpy).toHaveBeenCalledWith(
+        QUERY_KEYS.eventId,
+        String(EVENT.id),
       );
     });
   });
