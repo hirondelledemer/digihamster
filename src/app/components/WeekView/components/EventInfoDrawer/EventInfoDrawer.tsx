@@ -34,7 +34,7 @@ export const EventInfoDrawer: FC = (): JSX.Element | null => {
         aria-describedby="Event"
       >
         <SheetHeader>
-          <SheetTitle>Create Task</SheetTitle>
+          <SheetTitle>{selectedEvent.title}</SheetTitle>
         </SheetHeader>
         <ActiveEventInfo event={selectedEvent} />
       </SheetContent>
