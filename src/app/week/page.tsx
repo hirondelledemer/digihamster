@@ -1,5 +1,5 @@
 "use client";
-import React, { ComponentType, ReactNode } from "react";
+import React, { ComponentType, ReactNode, Suspense } from "react";
 import { ProjectsContextProvider } from "@/app/utils/hooks/use-projects/provider";
 import { LifeAspectsContextProvider } from "@/app/utils/hooks/use-life-aspects/provider";
 import { TasksContextProvider } from "@/app/utils/hooks/use-tasks/provider";
@@ -55,7 +55,11 @@ export default function WeekPage() {
   return (
     <WeekProviders>
       <CommandTool />
-      <WeekView />
+      {/* Calendar, the sidebar and the drawer all read `eventId` from the
+          url, so nothing on this page can be prerendered. */}
+      <Suspense>
+        <WeekView />
+      </Suspense>
     </WeekProviders>
   );
 }

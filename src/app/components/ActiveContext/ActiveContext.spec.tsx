@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@/config/utils/test-utils";
 import { ActiveContext, eventTitleTestId } from "./ActiveContext";
+import { ActiveSecondaryContext } from "./ActiveSecondaryContext";
 import { generateEvent } from "@/app/utils/mocks/event";
 import { now } from "@/app/utils/date/now";
 import { toBackendDateTime } from "@/utils/date";
@@ -7,14 +8,9 @@ import { addDays, addHours, subHours } from "date-fns";
 import { useSearchParams } from "next/navigation";
 jest.mock("../../utils/date/now");
 
-const routerPushSpy = jest.fn();
-
 jest.mock("next/navigation", () => ({
   ...jest.requireActual("next/navigation"),
   useSearchParams: jest.fn(),
-  useRouter: () => ({
-    push: routerPushSpy,
-  }),
 }));
 
 jest.mock("@/app/utils/url/search-params", () => ({
@@ -41,10 +37,6 @@ const renderComponent = (events: IEvent[]) => {
 };
 
 describe("ActiveContext", () => {
-  beforeEach(() => {
-    routerPushSpy.mockReset();
-  });
-
   describe("default view", () => {
     describe("event is is present in query params", () => {
       const EVENT = generateEvent();
@@ -92,6 +84,43 @@ describe("ActiveContext", () => {
         expect(screen.getByTestId(eventTitleTestId)).toHaveTextContent(
           CURRENT_EVENT.title,
         );
+      });
+
+      it("should default to the current event without adding a history entry", () => {
+        (useSearchParams as jest.Mock).mockReturnValue({
+          get: () => null,
+        });
+
+        const mockSet = jest.fn();
+        (useSetSearchParams as jest.Mock).mockReturnValue(mockSet);
+
+        renderComponent([CURRENT_EVENT]);
+
+        expect(mockSet).toHaveBeenCalledTimes(1);
+        expect(mockSet).toHaveBeenCalledWith(
+          QUERY_KEYS.eventId,
+          String(CURRENT_EVENT.id),
+          { replace: true },
+        );
+      });
+
+      it("should only set the default once when both panels are mounted", () => {
+        (useSearchParams as jest.Mock).mockReturnValue({
+          get: () => null,
+        });
+
+        const mockSet = jest.fn();
+        (useSetSearchParams as jest.Mock).mockReturnValue(mockSet);
+
+        render(
+          <>
+            <ActiveContext />
+            <ActiveSecondaryContext />
+          </>,
+          { wrapper: providers(eventsState({ data: [CURRENT_EVENT] })) },
+        );
+
+        expect(mockSet).toHaveBeenCalledTimes(1);
       });
     });
 
