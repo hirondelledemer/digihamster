@@ -35,11 +35,14 @@ import { ProjectStatus } from "@/app/utils/types/project";
 export const minimalNoteTestId = "TaskForm-minimal-note-testId" as const;
 export const taskFormTestId = "TaskForm-form-testid" as const;
 
+// Radix throws on an empty-string item value, so "no project" needs a sentinel
+const NO_PROJECT = "none" as const;
+
 const FormSchema = z.object({
   title: z.string().min(1, { message: "This field has to be filled." }),
   description: z.string(),
   deadline: z.union([z.string(), z.null(), z.undefined()]),
-  project: z.union([z.number(), z.undefined()]),
+  project: z.union([z.number(), z.null(), z.undefined()]),
 });
 
 export type FormValues = z.infer<typeof FormSchema>;
@@ -63,7 +66,7 @@ const TaskForm: FC<TaskFormProps> = ({
     defaultValues: {
       title: restProps.task.title,
       description: restProps.task.description || "",
-      project: restProps.task.project_id || undefined,
+      project: restProps.task.project_id ?? null,
       deadline: restProps.task.deadline,
     },
   });
@@ -72,7 +75,7 @@ const TaskForm: FC<TaskFormProps> = ({
     editTask(restProps.task.id, {
       title: values.title,
       description: values.description,
-      project_id: Number(values.project),
+      project_id: values.project ?? null,
       deadline: values.deadline,
     });
     onDone();
@@ -141,10 +144,11 @@ const TaskForm: FC<TaskFormProps> = ({
               <FormLabel>Project</FormLabel>
               <Select
                 onValueChange={(value) => {
-                  field.onChange(Number(value));
+                  field.onChange(value === NO_PROJECT ? null : Number(value));
                 }}
-                defaultValue={field.value ? field.value.toString() : undefined}
-                value={field.value ? field.value.toString() : undefined}
+                value={
+                  field.value == null ? NO_PROJECT : field.value.toString()
+                }
               >
                 <FormControl>
                   <SelectTrigger>
@@ -152,6 +156,9 @@ const TaskForm: FC<TaskFormProps> = ({
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
+                  <SelectItem value={NO_PROJECT} role="option">
+                    No project
+                  </SelectItem>
                   {projects.map((project) => (
                     <SelectItem
                       key={project.id}

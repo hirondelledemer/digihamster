@@ -58,6 +58,7 @@ describe("TaskForm", () => {
     const options = await screen.findAllByRole("option");
 
     expect(options.map((o) => o.textContent)).toStrictEqual([
+      "No project",
       "Project 0",
       "Project 1",
       "Project 2",
@@ -65,9 +66,10 @@ describe("TaskForm", () => {
     ]);
 
     expect(options[0]).toBeEnabled();
-    expect(options[1]).toHaveAttribute("aria-disabled");
+    expect(options[1]).toBeEnabled();
     expect(options[2]).toHaveAttribute("aria-disabled");
-    expect(options[3]).toBeEnabled();
+    expect(options[3]).toHaveAttribute("aria-disabled");
+    expect(options[4]).toBeEnabled();
   });
 
   describe("editMode", () => {
@@ -93,7 +95,7 @@ describe("TaskForm", () => {
       );
 
       await userEvent.click(screen.getByRole("combobox", { name: /project/i }));
-      await userEvent.click(screen.getAllByRole("option")[0]);
+      await userEvent.click(screen.getAllByRole("option")[1]);
 
       await userEvent.type(
         screen.getByRole("textbox", { name: "Description" }),
@@ -112,6 +114,38 @@ describe("TaskForm", () => {
             description: "task description 1 edited",
             project_id: 0,
             title: "Task 1 edited",
+          }
+        );
+      });
+    });
+
+    it("should send null project_id when the project is cleared", async () => {
+      renderComponent({
+        ...DEFAULT_PROPS,
+        task: generateTask(1, { project_id: 0 }),
+      });
+
+      await waitFor(() => expect(mockAxios.queue()).toHaveLength(2));
+
+      mockAxios.mockResponseFor(
+        { url: PROJECTS_PATH },
+        { data: DEFAULT_PROJECTS }
+      );
+      mockAxios.mockResponseFor({ url: TASKS_PATH }, { data: [] });
+
+      await userEvent.click(screen.getByRole("combobox", { name: /project/i }));
+      await userEvent.click(screen.getAllByRole("option")[0]);
+
+      await userEvent.click(screen.getByRole("button", { name: /save/i }));
+
+      await waitFor(() => {
+        expect(mockAxios.patch).toHaveBeenCalledWith(
+          getTasksPath(DEFAULT_PROPS.task.id),
+          {
+            deadline: null,
+            description: "task description 1",
+            project_id: null,
+            title: "Task 1",
           }
         );
       });
