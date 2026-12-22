@@ -2,7 +2,7 @@
 
 import React, { FC } from "react";
 
-import { useSelectedEvent } from "./use-selected-event";
+import { useSetActiveEvent, useSelectedEvent } from "./use-selected-event";
 import { Agent } from "../Agent";
 import ProjectProgress from "../ProjectProgress";
 import HealthChart from "../HealthChart";
@@ -14,6 +14,7 @@ import { ActiveTaskList } from "../ActiveTaskList";
 import { ActiveTimeSpaces } from "@/molecules/time-spaces/ActiveTimeSpaces";
 
 export const ActiveSecondaryContext: FC = (): JSX.Element | null => {
+  useSetActiveEvent();
   const selectedEvent = useSelectedEvent();
 
   if (!selectedEvent) {
