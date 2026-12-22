@@ -12,7 +12,8 @@ import { EventStatus } from "@/utils/types/event";
 import { RelationshipEntityType } from "@/utils/types/relationship";
 import { useDroppable } from "@dnd-kit/core";
 import { format } from "date-fns";
-import { useRouter } from "next/navigation";
+import { useSetSearchParams } from "@/utils/url/search-params";
+import { QUERY_KEYS } from "@/utils/url/constants";
 
 interface StatusStyle {
   /** what the status looks like, whether or not it is receded */
@@ -68,8 +69,8 @@ const CalendarEvent: FC<CalendarEventProps> = ({
   event,
 }): JSX.Element | null => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const selectedEvent = useSelectedEvent();
+  const setParams = useSetSearchParams();
 
   const handleMouseEnter = () => {
     const el = containerRef.current;
@@ -183,7 +184,7 @@ const CalendarEvent: FC<CalendarEventProps> = ({
           (isSelected ? "bg-[var(--event-surface)]" : OUTLINE_SURFACE),
       )}
       onClick={() =>
-        router.push(`/?eventId=${event.resource.event.id}`, undefined)
+        setParams(QUERY_KEYS.eventId, event.resource.event.id.toString())
       }
     >
       <div

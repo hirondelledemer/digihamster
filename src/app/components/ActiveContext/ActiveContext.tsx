@@ -2,7 +2,7 @@
 
 import React, { FC } from "react";
 
-import { useSelectedEvent } from "./use-selected-event";
+import { useSetActiveEvent, useSelectedEvent } from "./use-selected-event";
 import { ActiveTaskList } from "../ActiveTaskList";
 import { Button } from "../ui/button";
 import { IconArrowLeft } from "@tabler/icons-react";
@@ -13,6 +13,7 @@ import { QUERY_KEYS } from "@/app/utils/url/constants";
 export const eventTitleTestId = "ActiveContext-event-title-testid";
 
 export const ActiveContext: FC = (): JSX.Element | null => {
+  useSetActiveEvent();
   const selectedEvent = useSelectedEvent();
   const setParams = useSetSearchParams();
 
