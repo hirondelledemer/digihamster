@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, useMemo, useState } from "react";
+import React, { CSSProperties, FC, ReactNode, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import {
   ContextMenu,
@@ -14,8 +14,6 @@ import {
   IconProgressCheck,
   IconXboxX,
 } from "@tabler/icons-react";
-import { useSortable } from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
 import { IProject, ProjectStatus } from "@/app/utils/types/project";
 import { TaskStatus } from "@/app/utils/types/task";
 import { ProjectProgressBar } from "../ProjectProgressBar";
@@ -23,14 +21,21 @@ import { useProjectLifeAspectAssetIcon } from "@/app/utils/hooks/use-life-aspect
 import { useTasksForProject } from "@/app/utils/hooks/use-tasks/selectors";
 import { useEventsByProject } from "@/app/utils/hooks/use-events/selectors";
 import { EventStatus } from "@/app/utils/types/event";
+import { DraggableAttributes } from "@dnd-kit/core";
+import { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
 
-export interface ProjectCardProps {
+export type ProjectCardProps = {
   testId?: string;
   project: IProject;
   selected?: boolean;
   onClick?(): void;
   children?: ReactNode;
-}
+  // for sorting
+  setNodeRef?: (node: HTMLElement | null) => void;
+  style?: CSSProperties;
+  attributes?: DraggableAttributes;
+  listeners?: SyntheticListenerMap;
+};
 
 const ProjectCard: FC<ProjectCardProps> = ({
   testId,
@@ -38,6 +43,10 @@ const ProjectCard: FC<ProjectCardProps> = ({
   selected,
   onClick,
   children,
+  setNodeRef,
+  style,
+  attributes,
+  listeners,
 }): JSX.Element => {
   const tasks = useTasksForProject(project.id);
   const events = useEventsByProject(project.id);
@@ -45,13 +54,6 @@ const ProjectCard: FC<ProjectCardProps> = ({
   const assetIcon = useProjectLifeAspectAssetIcon(project);
 
   const [projectModalOpen, setProjectModalOpen] = useState<boolean>(false);
-  const { attributes, listeners, setNodeRef, transform, transition } =
-    useSortable({ id: project.id });
-
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-  };
 
   const taskCount = tasks.length;
 
