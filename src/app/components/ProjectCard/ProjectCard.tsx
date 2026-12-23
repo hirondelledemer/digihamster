@@ -1,4 +1,4 @@
-import React, { FC, useMemo, useState } from "react";
+import React, { FC, ReactNode, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import {
   ContextMenu,
@@ -29,6 +29,7 @@ export interface ProjectCardProps {
   project: IProject;
   selected?: boolean;
   onClick?(): void;
+  children?: ReactNode;
 }
 
 const ProjectCard: FC<ProjectCardProps> = ({
@@ -36,6 +37,7 @@ const ProjectCard: FC<ProjectCardProps> = ({
   project,
   selected,
   onClick,
+  children,
 }): JSX.Element => {
   const tasks = useTasksForProject(project.id);
   const events = useEventsByProject(project.id);
@@ -61,18 +63,18 @@ const ProjectCard: FC<ProjectCardProps> = ({
     () =>
       tasks.filter((task) => task.status === TaskStatus.Doing).length +
       events.filter((e) => e.status === EventStatus.Pending).length,
-    [tasks, events]
+    [tasks, events],
   );
 
   const completedTasksCount = useMemo(
     () => tasks.filter((task) => task.status === TaskStatus.Done).length,
-    [tasks]
+    [tasks],
   );
 
   // Cancelled and Moved events are no longer relevant, so count as completed
   const completedEventsCount = useMemo(
     () => events.filter((e) => e.status !== EventStatus.Pending).length,
-    [events]
+    [events],
   );
 
   const closeProjectForm = () => setProjectModalOpen(false);
@@ -161,6 +163,7 @@ const ProjectCard: FC<ProjectCardProps> = ({
                   allCount={allTasksCount}
                   activeCount={activeTasksCount}
                 />
+                {children}
               </CardContent>
             )}
           </Card>
