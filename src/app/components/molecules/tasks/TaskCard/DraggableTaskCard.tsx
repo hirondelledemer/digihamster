@@ -33,6 +33,8 @@ export const DraggableTaskCard: FC<TaskCardProps> = ({
         position: "fixed",
         zIndex: 999,
         opacity: 0.5,
+        height: 60,
+        width: 333,
       }
     : undefined;
 

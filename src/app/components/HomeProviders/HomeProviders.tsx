@@ -24,11 +24,11 @@ const PROVIDERS: ComponentType<{ children: ReactNode }>[] = [
   ProjectsContextProvider,
   CycleContextProvider,
   TasksContextProvider,
-  DraggableTasksContextProvider,
   CalendarDateContextProvider,
   LifeAspectsContextProvider,
   HabitsContextProvider,
   RelationshipsContextProvider,
+  DraggableTasksContextProvider,
   PeopleContextProvider,
   TooltipProvider,
   LocationsContextProvider,
@@ -43,7 +43,7 @@ export const HomeProviders = ({ children }: { children: ReactNode }) => {
         (tree, Provider) => (
           <Provider>{tree}</Provider>
         ),
-        children
+        children,
       )}
     </>
   );
