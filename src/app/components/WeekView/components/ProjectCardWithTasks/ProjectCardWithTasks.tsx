@@ -6,12 +6,10 @@ import {
   useProjectProgress,
 } from "@/molecules/projects/ProjectCard";
 
-import { IProject, ProjectStatus } from "@/utils/types/project";
+import { ProjectStatus } from "@/utils/types/project";
 import { FC } from "react";
 
-export type ProjectCardWithTasksProps = ProjectCardProps & {
-  project: IProject;
-};
+export type ProjectCardWithTasksProps = Omit<ProjectCardProps, "children">;
 export const ProjectCardWithTasks: FC<ProjectCardWithTasksProps> = ({
   project,
   ...props

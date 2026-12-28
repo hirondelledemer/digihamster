@@ -14,17 +14,20 @@ import { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
 import { useProjectProgress } from "@/molecules/projects/ProjectCard/utils/use-project-progress";
 import { ProjectActions } from "@/molecules/projects/ProjectCard/ProjectActions";
 
-export type ProjectCardProps = {
-  project: IProject;
-  selected?: boolean;
-  onClick?(): void;
-  children?: ReactNode;
-  // for sorting
+/** supplied by a drag/sort wrapper — callers of those wrappers never pass these */
+export type ProjectCardDndProps = {
   setNodeRef?: (node: HTMLElement | null) => void;
   style?: CSSProperties;
   attributes?: DraggableAttributes;
   listeners?: SyntheticListenerMap;
 };
+
+export type ProjectCardProps = {
+  project: IProject;
+  selected?: boolean;
+  onClick?(): void;
+  children?: ReactNode;
+} & ProjectCardDndProps;
 
 export const ProjectCard: FC<ProjectCardProps> = ({
   project,
