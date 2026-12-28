@@ -43,8 +43,10 @@ export const useActivatedTasksForProject = (projectId: number): ITask[] => {
   const filteredForActiveStatus = tasks.filter(
     (task) =>
       task.status === TaskStatus.Doing ||
-      !!task.deadline ||
-      isTaskScheduled(task),
+      (task.status === TaskStatus.Todo &&
+        !!task.deadline &&
+        isFuture(task.deadline)) ||
+      (task.status === TaskStatus.Todo && isTaskScheduled(task)),
   );
 
   return filteredForActiveStatus;
