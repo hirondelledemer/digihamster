@@ -1,4 +1,4 @@
-import React, { CSSProperties, FC, ReactNode, useMemo, useState } from "react";
+import React, { CSSProperties, FC, ReactNode, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import {
   ContextMenu,
@@ -15,14 +15,11 @@ import {
   IconXboxX,
 } from "@tabler/icons-react";
 import { IProject, ProjectStatus } from "@/app/utils/types/project";
-import { TaskStatus } from "@/app/utils/types/task";
 import { ProjectProgressBar } from "../ProjectProgressBar";
 import { useProjectLifeAspectAssetIcon } from "@/app/utils/hooks/use-life-aspects/selectors";
-import { useTasksForProject } from "@/app/utils/hooks/use-tasks/selectors";
-import { useEventsByProject } from "@/app/utils/hooks/use-events/selectors";
-import { EventStatus } from "@/app/utils/types/event";
 import { DraggableAttributes } from "@dnd-kit/core";
 import { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
+import { useProjectProgress } from "@/app/components/ProjectCard/hooks/use-project-progress";
 
 export type ProjectCardProps = {
   testId?: string;
@@ -48,36 +45,18 @@ const ProjectCard: FC<ProjectCardProps> = ({
   attributes,
   listeners,
 }): JSX.Element => {
-  const tasks = useTasksForProject(project.id);
-  const events = useEventsByProject(project.id);
-
   const assetIcon = useProjectLifeAspectAssetIcon(project);
 
   const [projectModalOpen, setProjectModalOpen] = useState<boolean>(false);
 
-  const taskCount = tasks.length;
-
-  const eventsCount = events.length;
-
-  const allTasksCount = tasks.length + events.length;
-
-  const activeTasksCount = useMemo(
-    () =>
-      tasks.filter((task) => task.status === TaskStatus.Doing).length +
-      events.filter((e) => e.status === EventStatus.Pending).length,
-    [tasks, events],
-  );
-
-  const completedTasksCount = useMemo(
-    () => tasks.filter((task) => task.status === TaskStatus.Done).length,
-    [tasks],
-  );
-
-  // Cancelled and Moved events are no longer relevant, so count as completed
-  const completedEventsCount = useMemo(
-    () => events.filter((e) => e.status !== EventStatus.Pending).length,
-    [events],
-  );
+  const {
+    taskCount,
+    eventsCount,
+    activeTasksCount,
+    completedTasksCount,
+    completedEventsCount,
+    allTasksCount,
+  } = useProjectProgress(project);
 
   const closeProjectForm = () => setProjectModalOpen(false);
 
