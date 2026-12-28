@@ -15,7 +15,7 @@ export const ProjectProgressSection: FC<ProjectProgressSectionProps> = ({
   project,
 }) => {
   const {
-    activeTasksCount,
+    committedTasksCount,
     completedTasksCount,
     completedEventsCount,
     allTasksCount,
@@ -30,7 +30,7 @@ export const ProjectProgressSection: FC<ProjectProgressSectionProps> = ({
       color={project.color}
       completedCount={completedTasksCount + completedEventsCount}
       allCount={allTasksCount}
-      activeCount={activeTasksCount}
+      activeCount={committedTasksCount}
     />
   );
 };
