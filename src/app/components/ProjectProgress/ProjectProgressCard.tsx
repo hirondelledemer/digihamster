@@ -11,9 +11,13 @@ import {
 import { ProjectProgressBar } from "@/app/components/ProjectProgressBar";
 import { useProjectProgress } from "@/molecules/projects/ProjectCard/utils/use-project-progress";
 
-export type ProjectCardProps = { project: IProject } & GenericProjectCardProps;
+export type ProjectProgressCardProps = {
+  project: IProject;
+} & GenericProjectCardProps;
 
-export const ProjectCard: FC<ProjectCardProps> = ({ project }): JSX.Element => {
+export const ProjectProgressCard: FC<ProjectProgressCardProps> = ({
+  project,
+}): JSX.Element => {
   const setParams = useSetSearchParams();
 
   const {
@@ -25,7 +29,6 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project }): JSX.Element => {
 
   return (
     <GenericProjectCard
-      key={project.id}
       project={project}
       selected={false}
       onClick={() => setParams(QUERY_KEYS.projectId, project.id.toString())}

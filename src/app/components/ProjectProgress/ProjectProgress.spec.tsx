@@ -15,11 +15,6 @@ import { PROJECTS_PATH } from "@/app/utils/hooks/use-projects/api";
 jest.mock("../../utils/date/now");
 jest.mock("next/navigation");
 
-// TODO:
-// check if everything works live
-// check for review
-// check how to fix imports
-
 const PROJECT = generateProject(1, { status: ProjectStatus.Doing });
 
 const TASKS = generateCustomTasksList([

@@ -1,5 +1,8 @@
 import { render, screen } from "@/config/utils/test-utils";
-import { ProjectCard, ProjectCardProps } from "./ProjectCard";
+import {
+  ProjectProgressCard,
+  ProjectProgressCardProps,
+} from "./ProjectProgressCard";
 import { generateProject } from "@/app/utils/mocks/project";
 import { generateCustomTasksList } from "@/app/utils/mocks/task";
 import { TaskStatus } from "@/app/utils/types/task";
@@ -12,7 +15,7 @@ jest.mock("next/navigation");
 
 describe("ProjectCard", () => {
   const PROJECT = generateProject(1, { status: ProjectStatus.Doing });
-  const DEFAULT_PROPS: ProjectCardProps = {
+  const DEFAULT_PROPS: ProjectProgressCardProps = {
     project: PROJECT,
     selected: false,
   };
@@ -37,7 +40,7 @@ describe("ProjectCard", () => {
     tasks = TASKS,
     events: IEvent[] = [],
   ) =>
-    render(<ProjectCard {...props} />, {
+    render(<ProjectProgressCard {...props} />, {
       wrapper: providers(
         tasksState({ data: tasks }),
         eventsState({ data: events }),
@@ -80,7 +83,7 @@ describe("ProjectCard", () => {
   });
 
   describe("project is cancelled", () => {
-    const PROPS: ProjectCardProps = {
+    const PROPS: ProjectProgressCardProps = {
       project: generateProject(0, { status: ProjectStatus.Cancelled }),
       selected: false,
     };

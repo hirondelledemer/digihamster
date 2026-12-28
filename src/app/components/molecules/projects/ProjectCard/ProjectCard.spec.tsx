@@ -78,11 +78,6 @@ describe("ProjectCard", () => {
       project: COMPLETED_PROJECT,
     };
 
-    it("should not show progress bar", () => {
-      renderComponent(PROPS);
-      expect(screen.queryByTestId("progress-bar")).not.toBeInTheDocument();
-    });
-
     it("should show completed icon", () => {
       renderComponent(PROPS);
       expect(screen.getByTestId("completed-icon")).toBeInTheDocument();
@@ -94,11 +89,6 @@ describe("ProjectCard", () => {
       project: generateProject(0, { status: ProjectStatus.Cancelled }),
       selected: false,
     };
-
-    it("should not show progress bar", () => {
-      renderComponent(PROPS);
-      expect(screen.queryByTestId("progress-bar")).not.toBeInTheDocument();
-    });
 
     it("should show cancelled icon", () => {
       renderComponent(PROPS);

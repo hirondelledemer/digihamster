@@ -38,14 +38,8 @@ export const ProjectCard: FC<ProjectCardProps> = ({
 }): JSX.Element => {
   const assetIcon = useProjectLifeAspectAssetIcon(project);
 
-  const {
-    taskCount,
-    eventsCount,
-    // activeTasksCount,
-    completedTasksCount,
-    completedEventsCount,
-    // allTasksCount,
-  } = useProjectProgress(project);
+  const { taskCount, eventsCount, completedTasksCount, completedEventsCount } =
+    useProjectProgress(project);
 
   return (
     <ProjectActions project={project}>
@@ -114,7 +108,6 @@ export const ProjectCard: FC<ProjectCardProps> = ({
           </CardTitle>
         </CardHeader>
 
-        {/* {project.status === ProjectStatus.Doing && ( */}
         <CardContent className="pb-3 px-3">{children}</CardContent>
       </Card>
     </ProjectActions>
