@@ -31,7 +31,10 @@ import { ITask, TaskStatus } from "@/app/utils/types/task";
 import { Card, CardHeader, CardTitle } from "../ui/card";
 import { ProjectStatus } from "@/app/utils/types/project";
 import { getReorderParams } from "@/app/utils/projects/sort";
-import { SortableProjectCard } from "@/molecules/projects/ProjectCard";
+import {
+  ProjectProgressSection,
+  SortableProjectCard,
+} from "@/molecules/projects/ProjectCard";
 
 const Projects: FC = (): JSX.Element => {
   const { data: projects, isLoading } = useProjectsState();
@@ -193,7 +196,9 @@ const Projects: FC = (): JSX.Element => {
                   <SortableProjectCard
                     project={project}
                     selected={project.id === selectedProjectId}
-                  />
+                  >
+                    <ProjectProgressSection project={project} />
+                  </SortableProjectCard>
                 </div>
               ))}
             </SortableContext>

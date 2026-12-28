@@ -111,7 +111,8 @@ export const ProjectCard: FC<ProjectCardProps> = ({
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="pb-3 px-3">{children}</CardContent>
+        {/* empty: a body that renders null must not leave padding behind */}
+        <CardContent className="pb-3 px-3 empty:p-0">{children}</CardContent>
       </Card>
     </ProjectActions>
   );
