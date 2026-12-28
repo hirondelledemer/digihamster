@@ -31,7 +31,7 @@ import { ITask, TaskStatus } from "@/app/utils/types/task";
 import { Card, CardHeader, CardTitle } from "../ui/card";
 import { ProjectStatus } from "@/app/utils/types/project";
 import { getReorderParams } from "@/app/utils/projects/sort";
-import { SortableProjectCard } from "@/app/components/ProjectCard";
+import { SortableProjectCard } from "@/molecules/projects/ProjectCard";
 
 const Projects: FC = (): JSX.Element => {
   const { data: projects, isLoading } = useProjectsState();

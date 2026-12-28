@@ -2,9 +2,10 @@ import React, { FC } from "react";
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import ProjectCard, {
+import {
+  ProjectCard,
   ProjectCardProps,
-} from "@/app/components/ProjectCard/ProjectCard";
+} from "@/molecules/projects/ProjectCard/ProjectCard";
 
 export type SortableProjectCardProps = ProjectCardProps;
 

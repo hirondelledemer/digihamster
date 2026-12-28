@@ -2,9 +2,9 @@
 import React, { FC } from "react";
 import { useProjectsState } from "@/app/utils/hooks/use-projects/state-context";
 import { ProjectStatus } from "@/app/utils/types/project";
-import ProjectCard from "../ProjectCard";
 import { useSetSearchParams } from "@/utils/url/search-params";
 import { QUERY_KEYS } from "@/utils/url/constants";
+import { ProjectCard } from "./ProjectCard";
 
 const ProjectProgress: FC = (): JSX.Element => {
   const { data: projects } = useProjectsState();

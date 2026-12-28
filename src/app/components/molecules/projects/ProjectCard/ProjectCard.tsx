@@ -1,5 +1,5 @@
 import React, { CSSProperties, FC, ReactNode } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "../../../ui/card";
 import {
   IconArrowRightCircleFilled,
   IconCalendar,
@@ -8,12 +8,11 @@ import {
   IconXboxX,
 } from "@tabler/icons-react";
 import { IProject, ProjectStatus } from "@/app/utils/types/project";
-import { ProjectProgressBar } from "../ProjectProgressBar";
 import { useProjectLifeAspectAssetIcon } from "@/app/utils/hooks/use-life-aspects/selectors";
 import { DraggableAttributes } from "@dnd-kit/core";
 import { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
-import { useProjectProgress } from "@/app/components/ProjectCard/hooks/use-project-progress";
-import ProjectActions from "@/app/components/ProjectCard/ProjectActions";
+import { useProjectProgress } from "@/molecules/projects/ProjectCard/utils/use-project-progress";
+import { ProjectActions } from "@/molecules/projects/ProjectCard/ProjectActions";
 
 export type ProjectCardProps = {
   project: IProject;
@@ -27,7 +26,7 @@ export type ProjectCardProps = {
   listeners?: SyntheticListenerMap;
 };
 
-const ProjectCard: FC<ProjectCardProps> = ({
+export const ProjectCard: FC<ProjectCardProps> = ({
   project,
   selected,
   onClick,
@@ -42,10 +41,10 @@ const ProjectCard: FC<ProjectCardProps> = ({
   const {
     taskCount,
     eventsCount,
-    activeTasksCount,
+    // activeTasksCount,
     completedTasksCount,
     completedEventsCount,
-    allTasksCount,
+    // allTasksCount,
   } = useProjectProgress(project);
 
   return (
@@ -115,20 +114,9 @@ const ProjectCard: FC<ProjectCardProps> = ({
           </CardTitle>
         </CardHeader>
 
-        {project.status === ProjectStatus.Doing && (
-          <CardContent className="pb-3 px-3">
-            <ProjectProgressBar
-              color={project.color}
-              completedCount={completedTasksCount + completedEventsCount}
-              allCount={allTasksCount}
-              activeCount={activeTasksCount}
-            />
-            {children}
-          </CardContent>
-        )}
+        {/* {project.status === ProjectStatus.Doing && ( */}
+        <CardContent className="pb-3 px-3">{children}</CardContent>
       </Card>
     </ProjectActions>
   );
 };
-
-export default ProjectCard;

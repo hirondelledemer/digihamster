@@ -2,14 +2,13 @@
 import React, { FC } from "react";
 import { useProjectsState } from "@/app/utils/hooks/use-projects/state-context";
 import { ProjectStatus } from "@/app/utils/types/project";
-
-import { useSetSearchParams } from "@/utils/url/search-params";
+import { ProjectCardWithTasks } from "../ProjectCardWithTasks";
 import { QUERY_KEYS } from "@/utils/url/constants";
-import { ProjectCardWithTasks } from "@/app/components/WeekView/components/ProjectCard/ProjectCard";
+import { useSetSearchParams } from "@/utils/url/search-params";
 
 export const ProjectList: FC = (): JSX.Element => {
   const { data: projects } = useProjectsState();
-  //   const setParams = useSetSearchParams();
+  const setParams = useSetSearchParams();
 
   const activeProjects = projects.filter(
     (project) => project.status === ProjectStatus.Doing,
@@ -21,8 +20,8 @@ export const ProjectList: FC = (): JSX.Element => {
         <ProjectCardWithTasks
           key={project.id}
           project={project}
-          //   selected={false}
-          //   onClick={() => setParams(QUERY_KEYS.projectId, project.id.toString())}
+          selected={false}
+          onClick={() => setParams(QUERY_KEYS.projectId, project.id.toString())}
         />
       ))}
     </div>

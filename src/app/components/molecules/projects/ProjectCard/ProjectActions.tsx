@@ -4,8 +4,8 @@ import {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuTrigger,
-} from "../ui/context-menu";
-import ProjectModalForm from "../ProjectModalForm";
+} from "../../../ui/context-menu";
+import ProjectModalForm from "../../../ProjectModalForm";
 import { IProject } from "@/app/utils/types/project";
 
 export type ProjectActionsProps = {
@@ -13,7 +13,7 @@ export type ProjectActionsProps = {
   children: ReactNode;
 };
 
-const ProjectActions: FC<ProjectActionsProps> = ({
+export const ProjectActions: FC<ProjectActionsProps> = ({
   project,
   children,
 }): JSX.Element => {
@@ -41,5 +41,3 @@ const ProjectActions: FC<ProjectActionsProps> = ({
     </>
   );
 };
-
-export default ProjectActions;
