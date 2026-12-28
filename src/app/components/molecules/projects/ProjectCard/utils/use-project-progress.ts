@@ -4,9 +4,11 @@ import { EventStatus } from "@/utils/types/event";
 import { IProject } from "@/utils/types/project";
 import { TaskStatus } from "@/utils/types/task";
 import { useMemo } from "react";
+import { useActivatedTasksForProject } from "./use-activated-tasks";
 
 export const useProjectProgress = (project: IProject) => {
   const tasks = useTasksForProject(project.id);
+  const activatedTasks = useActivatedTasksForProject(project.id);
   const events = useEventsByProject(project.id);
   const taskCount = tasks.length;
   const eventsCount = events.length;
@@ -22,9 +24,9 @@ export const useProjectProgress = (project: IProject) => {
 
   const activeTasksCount = useMemo(
     () =>
-      tasks.filter((task) => task.status === TaskStatus.Doing).length +
+      activatedTasks.length +
       events.filter((e) => e.status === EventStatus.Pending).length,
-    [tasks, events],
+    [activatedTasks.length, events],
   );
 
   const allTasksCount = tasks.length + events.length;

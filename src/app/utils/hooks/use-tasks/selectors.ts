@@ -25,14 +25,18 @@ export const useTasksForProject = (projectId: number): ITask[] => {
   return data.filter((task) => task.project_id === projectId);
 };
 
+/**
+ *
+ * @param projectId
+ * @returns Tasks that have TODO or DOING status.
+ */
 export const useActiveTasksForProject = (projectId: number): ITask[] => {
   const { data } = useTasksState();
-  const sortedTasks = data.filter(
+  return data.filter(
     (t) =>
       t.project_id === projectId &&
       (t.status === TaskStatus.Doing || t.status === TaskStatus.Todo),
   );
-  return sortedTasks;
 };
 
 export const useFirstTaskForTheProjects = (projectIds: number[]): ITask[] => {
