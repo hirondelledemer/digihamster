@@ -8,7 +8,7 @@ export const WeekView = (): JSX.Element => {
   return (
     <>
       <div className="flex h-screen">
-        <div className="grow">
+        <div className="w-[80%]">
           <Calendar view="week" />
         </div>
         <div>

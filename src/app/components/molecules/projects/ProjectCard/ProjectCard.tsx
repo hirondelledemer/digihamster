@@ -47,7 +47,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({
   return (
     <ProjectActions project={project}>
       <Card
-        className={`w-[350px] p-0 rounded-md hover:border hover:border-primary ${
+        className={`p-0 rounded-md hover:border hover:border-primary ${
           project.status === ProjectStatus.Cancelled
             ? "opacity-40 line-through"
             : ""
