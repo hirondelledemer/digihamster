@@ -1,4 +1,3 @@
-import { TaskCard } from "@/app/components/molecules/tasks/TaskCard";
 import { useActiveTasksForProject } from "@/app/utils/hooks/use-tasks/selectors";
 import { IProject } from "@/app/utils/types/project";
 import { Button } from "@base-ui/react";
@@ -6,6 +5,7 @@ import { IconArrowBadgeLeft, IconArrowBadgeRight } from "@tabler/icons-react";
 import { FC, useState } from "react";
 import { useEventScheduling } from "@/app/components/EventRelationships/use-event-scheduling";
 import { RelationshipEntityType } from "@/app/utils/types/relationship";
+import { DraggableTaskCard } from "@/molecules/tasks/TaskCard/DraggableTaskCard";
 
 export const ProjectSwitchableTask: FC<{ project: IProject }> = ({
   project,
@@ -22,7 +22,7 @@ export const ProjectSwitchableTask: FC<{ project: IProject }> = ({
   // list, so the marker is always worth drawing here
   const { showScheduled, actions } = useEventScheduling(
     RelationshipEntityType.Task,
-    activeTask?.id
+    activeTask?.id,
   );
 
   const handleRightClick = () => {
@@ -59,8 +59,9 @@ export const ProjectSwitchableTask: FC<{ project: IProject }> = ({
           <IconArrowBadgeRight color={project.color} size={16} />
         </Button>
       </div>
-      <TaskCard
+      <DraggableTaskCard
         task={activeTask}
+        dragId={activeTask.id}
         scheduled={showScheduled}
         additionalActions={actions}
       />

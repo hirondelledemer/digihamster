@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { sortInTheEvent } from "../../tasks/sort";
 import { ITask, TaskStatus } from "../../types/task";
 import { useTasksState } from "./state-context";
@@ -22,17 +23,24 @@ export const useTasksForEvent = (eventId: number): ITask[] => {
 export const useTasksForProject = (projectId: number): ITask[] => {
   const { data } = useTasksState();
 
-  return data.filter((task) => task.project_id === projectId);
+  return useMemo(
+    () => data.filter((task) => task.project_id === projectId),
+    [data, projectId],
+  );
 };
 
+/**
+ *
+ * @param projectId
+ * @returns Tasks that have TODO or DOING status.
+ */
 export const useActiveTasksForProject = (projectId: number): ITask[] => {
   const { data } = useTasksState();
-  const sortedTasks = data.filter(
+  return data.filter(
     (t) =>
       t.project_id === projectId &&
       (t.status === TaskStatus.Doing || t.status === TaskStatus.Todo),
   );
-  return sortedTasks;
 };
 
 export const useFirstTaskForTheProjects = (projectIds: number[]): ITask[] => {

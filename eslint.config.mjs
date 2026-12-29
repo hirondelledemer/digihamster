@@ -29,5 +29,6 @@ export default [...compat.extends(
         "@typescript-eslint/no-explicit-any": "warn",
         "testing-library/render-result-naming-convention": "warn",
         "testing-library/no-node-access": "warn",
+        // "import/no-relative-parent-imports": "error"
     },
 }];

@@ -62,7 +62,7 @@ describe("ProjectProgress", () => {
         <ProjectsContextProvider>
           <ProjectProgress />
         </ProjectsContextProvider>
-      </TasksContextProvider>
+      </TasksContextProvider>,
     );
 
   afterEach(() => {

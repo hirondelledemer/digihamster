@@ -1,20 +1,20 @@
 import React, { CSSProperties, FC } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { ITask } from "@/app/utils/types/task";
-import { TaskCard } from "./TaskCard";
+import { TaskCard, TaskCardProps } from "./TaskCard";
 
 export const titleTestId = "TaskCard-title-testid";
 export const cardTestId = "TaskCard-card-testid";
 
-export interface TaskCardProps {
+export type DraggableTaskCardProps = {
   task: ITask;
   dragId: number;
   indicateActive?: boolean;
-}
+} & TaskCardProps;
 
 export const taskFormTestId = "TaskCard-task-form-test-id";
 
-export const DraggableTaskCard: FC<TaskCardProps> = ({
+export const DraggableTaskCard: FC<DraggableTaskCardProps> = ({
   task,
   dragId,
   indicateActive,

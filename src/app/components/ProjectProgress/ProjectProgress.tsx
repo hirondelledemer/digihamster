@@ -2,9 +2,9 @@
 import React, { FC } from "react";
 import { useProjectsState } from "@/app/utils/hooks/use-projects/state-context";
 import { ProjectStatus } from "@/app/utils/types/project";
-import ProjectCard from "../ProjectCard";
 import { useSetSearchParams } from "@/utils/url/search-params";
 import { QUERY_KEYS } from "@/utils/url/constants";
+import { ProjectProgressCard } from "./ProjectProgressCard";
 
 const ProjectProgress: FC = (): JSX.Element => {
   const { data: projects } = useProjectsState();
@@ -17,7 +17,7 @@ const ProjectProgress: FC = (): JSX.Element => {
   return (
     <div className="flex flex-col gap-3">
       {activeProjects.map((project) => (
-        <ProjectCard
+        <ProjectProgressCard
           key={project.id}
           project={project}
           selected={false}
