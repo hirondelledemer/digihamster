@@ -17,6 +17,7 @@ export const useProjectProgress = (project: IProject) => {
     [tasks],
   );
 
+  // Cancelled and Moved events are no longer relevant, so count as completed
   const completedEventsCount = useMemo(
     () => events.filter((e) => e.status !== EventStatus.Pending).length,
     [events],

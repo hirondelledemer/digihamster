@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { sortInTheEvent } from "../../tasks/sort";
 import { ITask, TaskStatus } from "../../types/task";
 import { useTasksState } from "./state-context";
@@ -22,7 +23,10 @@ export const useTasksForEvent = (eventId: number): ITask[] => {
 export const useTasksForProject = (projectId: number): ITask[] => {
   const { data } = useTasksState();
 
-  return data.filter((task) => task.project_id === projectId);
+  return useMemo(
+    () => data.filter((task) => task.project_id === projectId),
+    [data, projectId],
+  );
 };
 
 /**
