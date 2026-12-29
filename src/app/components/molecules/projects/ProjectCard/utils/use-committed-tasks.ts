@@ -11,7 +11,38 @@ import { ITask, TaskStatus } from "@/utils/types/task";
 import { isAfter } from "date-fns";
 import { useMemo } from "react";
 
-export const isTaskCommitted = ({
+/**
+ * Ids of every task booked into an event that is still going to happen.
+ * Built once per call so the per-task check below is a lookup, not a scan.
+ */
+const getTaskIdsScheduledIntoLiveEvents = ({
+  events,
+  relationships,
+}: {
+  events: IEvent[];
+  relationships: IRelationship[];
+}): Set<number> => {
+  const liveEventIds = new Set(
+    events
+      .filter(
+        (e) => e.status === EventStatus.Pending && isAfter(e.end_at, now()),
+      )
+      .map((e) => e.id),
+  );
+
+  return new Set(
+    relationships
+      .filter(
+        (r) =>
+          r.source_type === RelationshipEntityType.Event &&
+          r.target_type === RelationshipEntityType.Task &&
+          liveEventIds.has(r.source_id),
+      )
+      .map((r) => r.target_id),
+  );
+};
+
+export const taskHasScheduledEvents = ({
   task,
   events,
   relationships,
@@ -19,25 +50,7 @@ export const isTaskCommitted = ({
   task: ITask;
   events: IEvent[];
   relationships: IRelationship[];
-}) => {
-  const eventIds = relationships
-    .filter(
-      (r) =>
-        r.target_id === task.id &&
-        r.target_type === RelationshipEntityType.Task &&
-        r.source_type === RelationshipEntityType.Event,
-    )
-    .map((r) => r.source_id);
-
-  const scheduledEvents = events.filter(
-    (e) =>
-      eventIds.includes(e.id) &&
-      isAfter(e.end_at, now()) &&
-      e.status === EventStatus.Pending,
-  );
-
-  return !!scheduledEvents.length;
-};
+}) => getTaskIdsScheduledIntoLiveEvents({ events, relationships }).has(task.id);
 
 export const getCommittedTasks = ({
   tasks,
@@ -48,17 +61,19 @@ export const getCommittedTasks = ({
   events: IEvent[];
   relationships: IRelationship[];
 }): ITask[] => {
-  const filteredForActiveStatus = tasks.filter(
+  const scheduledTaskIds = getTaskIdsScheduledIntoLiveEvents({
+    events,
+    relationships,
+  });
+
+  return tasks.filter(
     (task) =>
       task.status === TaskStatus.Doing ||
       (task.status === TaskStatus.Todo &&
         !!task.deadline &&
         isAfter(task.deadline, now())) ||
-      (task.status === TaskStatus.Todo &&
-        isTaskCommitted({ task, events, relationships })),
+      (task.status === TaskStatus.Todo && scheduledTaskIds.has(task.id)),
   );
-
-  return filteredForActiveStatus;
 };
 
 /**

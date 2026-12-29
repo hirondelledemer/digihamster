@@ -1,5 +1,8 @@
 import { generateCustomTasksList, generateTask } from "@/utils/mocks/task";
-import { getCommittedTasks, isTaskCommitted } from "./use-committed-tasks";
+import {
+  getCommittedTasks,
+  taskHasScheduledEvents,
+} from "./use-committed-tasks";
 import { generateCustomEventList } from "@/utils/mocks/event";
 import { IEvent } from "@/models/event";
 import {
@@ -16,13 +19,15 @@ import { TaskStatus } from "@/utils/types/task";
 jest.mock("@/utils/date/now");
 
 describe("use-committed-tasks", () => {
-  describe("isTaskCommitted", () => {
+  describe("taskHasScheduledEvents", () => {
     it("should NOT be committed if no events are attached", () => {
       const task = generateTask();
       const events = [] as const satisfies IEvent[];
       const relationships = [] as const satisfies IRelationship[];
 
-      expect(isTaskCommitted({ task, events, relationships })).toBe(false);
+      expect(taskHasScheduledEvents({ task, events, relationships })).toBe(
+        false,
+      );
     });
 
     it("should NOT be committed if attached events are in the past", () => {
@@ -59,7 +64,9 @@ describe("use-committed-tasks", () => {
         },
       ]);
 
-      expect(isTaskCommitted({ task, events, relationships })).toBe(false);
+      expect(taskHasScheduledEvents({ task, events, relationships })).toBe(
+        false,
+      );
     });
 
     it("should NOT be committed if attached events are not Pending", () => {
@@ -96,7 +103,9 @@ describe("use-committed-tasks", () => {
         },
       ]);
 
-      expect(isTaskCommitted({ task, events, relationships })).toBe(false);
+      expect(taskHasScheduledEvents({ task, events, relationships })).toBe(
+        false,
+      );
     });
 
     it("should be committed if attached events are pending AND in the future", () => {
@@ -133,7 +142,9 @@ describe("use-committed-tasks", () => {
         },
       ]);
 
-      expect(isTaskCommitted({ task, events, relationships })).toBe(true);
+      expect(taskHasScheduledEvents({ task, events, relationships })).toBe(
+        true,
+      );
     });
   });
 
