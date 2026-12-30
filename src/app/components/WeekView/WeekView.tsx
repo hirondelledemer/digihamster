@@ -2,6 +2,7 @@ import { ActiveTaskList } from "@/app/components/ActiveTaskList";
 import Calendar from "@/app/components/Calendar";
 import { EventInfoDrawer } from "@/app/components/WeekView/components/EventInfoDrawer";
 import { ProjectList } from "@/app/components/WeekView/components/ProjectList/ProjectList";
+import { WeekForecast } from "@/app/components/WeekView/components/WeekForecast";
 import { ScrollArea } from "@/ui/scroll-area";
 
 export const WeekView = (): JSX.Element => {
@@ -12,11 +13,14 @@ export const WeekView = (): JSX.Element => {
           <Calendar view="week" />
         </div>
         <div>
-          <div className="w-full h-full p-6">
-            <ScrollArea className="h-[50%] pb-5">
+          {/* the forecast keeps its height and the two lists share what is
+              left, so adding a row to it does not push a list off screen */}
+          <div className="w-full h-full p-6 flex flex-col gap-4">
+            <WeekForecast />
+            <ScrollArea className="flex-1 min-h-0 pb-5">
               <ProjectList />
             </ScrollArea>
-            <ScrollArea className="h-[50%] flex flex-col gap-2">
+            <ScrollArea className="flex-1 min-h-0 flex flex-col gap-2">
               <ActiveTaskList />
             </ScrollArea>
           </div>

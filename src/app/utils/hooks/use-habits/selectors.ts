@@ -1,10 +1,9 @@
+import { useMemo } from "react";
 import { getHabitWindow, HabitWindow } from "../../habits/habit-progress";
-import { isOccurrence } from "../../relationships/relationship-types";
-import { EventStatus } from "../../types/event";
+import { getScheduledByHabit } from "../../habits/scheduled-occurrences";
 import { IHabitWithLogs } from "../../types/habit";
 import { RelationshipEntityType } from "../../types/relationship";
 import { useEventsState } from "../use-events/state-context";
-import { useAllRelationshipsForEntity } from "../use-relationships/selectors";
 import { useRelationshipsState } from "../use-relationships/state-context";
 import { useHabitsState } from "./state-context";
 
@@ -28,7 +27,7 @@ export const useHabitsGroupedByEvents = (): GroupedHabits | undefined => {
       (r) =>
         r.target_id === habit.id &&
         r.target_type === RelationshipEntityType.Habit &&
-        r.source_type === RelationshipEntityType.Event
+        r.source_type === RelationshipEntityType.Event,
     )?.source_id,
   }));
 
@@ -48,7 +47,7 @@ export const useHabitsGroupedByEvents = (): GroupedHabits | undefined => {
         ...acc,
       };
     },
-    {}
+    {},
   );
 
   return groupedHabits;
@@ -70,19 +69,19 @@ export const useHabitsForEvent = (eventId: number): IHabitWithLogs[] => {
       (r) =>
         r.target_id === h.id &&
         r.target_type === RelationshipEntityType.Habit &&
-        r.source_type === RelationshipEntityType.Event
+        r.source_type === RelationshipEntityType.Event,
     )?.source_id,
   }));
 
   const filteredHabits = expandedHabits.filter(
-    (entry) => entry.event_id === eventId
+    (entry) => entry.event_id === eventId,
   );
 
   return filteredHabits;
 };
 
 export const useHabitById = (
-  id: number | null | undefined
+  id: number | null | undefined,
 ): IHabitWithLogs | null => {
   const { data } = useHabitsState();
 
@@ -94,50 +93,43 @@ export const useHabitById = (
 };
 
 /**
- * The done / committed / gap split for a habit.
+ * When every habit is booked to happen.
  *
- * Occurrences come from the relationship table rather than a foreign key, so
- * this is the one place that knows how a habit finds its events.
+ * The join is done for all habits at once rather than per habit: it is one
+ * pass over the relationship table either way, and the aggregate views need
+ * every habit anyway.
+ */
+export const useScheduledByHabit = (): Map<number, Date[]> => {
+  const { data: events } = useEventsState();
+  const { data: relationships } = useRelationshipsState();
+
+  return useMemo(
+    () => getScheduledByHabit(events, relationships),
+    [events, relationships],
+  );
+};
+
+/**
+ * The done / committed / gap split for a habit.
  */
 export const useHabitWindow = (
-  habitId: number | null | undefined
+  habitId: number | null | undefined,
 ): HabitWindow | null => {
   const habit = useHabitById(habitId);
-  const { data: events } = useEventsState();
-
-  const relationships = useAllRelationshipsForEntity({
-    entityId: habitId ?? -1,
-    entityType: RelationshipEntityType.Habit,
-  });
-
-  // not every habit-to-event link is a session: one can be a plain
-  // association, and only the sessions belong in the plan
-  const occurrenceEventIds = relationships
-    .filter(
-      (r) => r.target_type === RelationshipEntityType.Event && isOccurrence(r)
-    )
-    .map((r) => r.target_id);
-
-  // A cancelled event is not a commitment, so it must not count towards the
-  // plan - otherwise cancelling something would leave the habit looking safe.
-  const scheduled = events
-    .filter(
-      (event) =>
-        occurrenceEventIds.includes(event.id) &&
-        event.status !== EventStatus.Cancelled &&
-        !!event.start_at
-    )
-    .map((event) => new Date(event.start_at));
+  const scheduledByHabit = useScheduledByHabit();
 
   if (!habit) {
     return null;
   }
 
-  return getHabitWindow({ habit, scheduled });
+  return getHabitWindow({
+    habit,
+    scheduled: scheduledByHabit.get(habit.id) ?? [],
+  });
 };
 
 export const useHabitsByLifeAspectId = (
-  lifeAspectId: number | undefined
+  lifeAspectId: number | undefined,
 ): IHabitWithLogs[] => {
   const { data: habits } = useHabitsState();
   return habits.filter((h) => h.life_aspect_id === lifeAspectId);

@@ -105,6 +105,50 @@ export interface HabitWindowOptions {
   lookAheadDays?: number;
 }
 
+/**
+ * The derived half of a window: everything that follows from the three counts.
+ *
+ * Shared so a single habit and a whole life aspect cannot drift into
+ * answering "am I fine?" by different rules.
+ */
+const toWindow = ({
+  target,
+  done,
+  committed,
+}: Pick<HabitWindow, "target" | "done" | "committed">): HabitWindow => {
+  const gap = Math.max(0, target - done - committed);
+
+  const percent = (value: number) =>
+    target > 0 ? Math.min((value / target) * 100, 100) : 0;
+
+  const status: HabitStatus =
+    done >= target
+      ? "on_track"
+      : gap === 0
+      ? "covered"
+      : committed > 0
+      ? "at_risk"
+      : "drifting";
+
+  return {
+    target,
+    done,
+    committed,
+    gap,
+    donePercent: percent(done),
+    coveredPercent: percent(done + committed),
+    status,
+  };
+};
+
+export interface LifeAspectWindowOptions
+  extends Omit<HabitWindowOptions, "habit" | "scheduled"> {
+  /** the habits belonging to the life aspect */
+  habits: IHabitWithLogs[];
+  /** every habit's planned sessions, as `getScheduledByHabit` returns them */
+  scheduledByHabit: Map<number, Date[]>;
+}
+
 export const getHabitWindow = ({
   habit,
   scheduled = [],
@@ -134,27 +178,45 @@ export const getHabitWindow = ({
     return !completedDays.some((day) => isSameDay(day, time));
   }).length;
 
-  const gap = Math.max(0, target - done - committed);
+  return toWindow({ target, done, committed });
+};
 
-  const percent = (value: number) =>
-    target > 0 ? Math.min((value / target) * 100, 100) : 0;
+/**
+ * The habits of one life aspect, read as a single window.
+ *
+ * Each habit contributes at most its own target, so an over-performed habit
+ * cannot carry the neglected ones: a life aspect is a question about breadth,
+ * and "20 runs" should not make "no reading, no cooking" look handled.
+ *
+ * Takes the habits of one aspect rather than the aspect itself - the sum has
+ * nothing to do with what a life aspect is, only with which habits belong to
+ * it, and that filtering is the caller's business.
+ */
+export const getLifeAspectWindow = ({
+  habits,
+  scheduledByHabit,
+  ...windowOptions
+}: LifeAspectWindowOptions): HabitWindow => {
+  const totals = habits.reduce(
+    (acc, habit) => {
+      const window = getHabitWindow({
+        habit,
+        scheduled: scheduledByHabit.get(habit.id) ?? [],
+        ...windowOptions,
+      });
 
-  const status: HabitStatus =
-    done >= target
-      ? "on_track"
-      : gap === 0
-      ? "covered"
-      : committed > 0
-      ? "at_risk"
-      : "drifting";
+      const done = Math.min(window.done, window.target);
+      // whatever of this habit's target the logs did not already fill
+      const committed = Math.min(window.committed, window.target - done);
 
-  return {
-    target,
-    done,
-    committed,
-    gap,
-    donePercent: percent(done),
-    coveredPercent: percent(done + committed),
-    status,
-  };
+      return {
+        target: acc.target + window.target,
+        done: acc.done + done,
+        committed: acc.committed + committed,
+      };
+    },
+    { target: 0, done: 0, committed: 0 }
+  );
+
+  return toWindow(totals);
 };

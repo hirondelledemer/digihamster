@@ -1,7 +1,11 @@
 "use client";
+import { useMemo } from "react";
+import { getLifeAspectWindow, HabitWindow } from "../../habits/habit-progress";
 import { IHabitWithLogs } from "../../types/habit";
 import { ILifeAspect, LifeAspectAsset } from "../../types/life-aspect";
 import { IProject } from "../../types/project";
+import { useHabitsState } from "../use-habits/state-context";
+import { useScheduledByHabit } from "../use-habits/selectors";
 import { useLifeAspectsState } from "./state-context";
 
 export const useLifeAspectById = (
@@ -48,3 +52,35 @@ export const useHabitLifeAspectAssetIcon = (
   habit: IHabitWithLogs | null
 ): string | undefined =>
   getLifeAspectAssetIcon(useHabitLifeAspect(habit)?.asset);
+
+export interface LifeAspectWindow {
+  lifeAspect: ILifeAspect;
+  window: HabitWindow;
+}
+
+/**
+ * Every life aspect with its habits read as one window: where it stands, and
+ * where the sessions already in the calendar would take it.
+ *
+ * Aspects with no habits are left out - there is nothing to forecast, and a
+ * 0/0 window would otherwise read as "on track".
+ */
+export const useLifeAspectWindows = (): LifeAspectWindow[] => {
+  const { data: lifeAspects } = useLifeAspectsState();
+  const { data: habits } = useHabitsState();
+  const scheduledByHabit = useScheduledByHabit();
+
+  return useMemo(
+    () =>
+      lifeAspects
+        .map((lifeAspect) => ({
+          lifeAspect,
+          window: getLifeAspectWindow({
+            habits: habits.filter((h) => h.life_aspect_id === lifeAspect.id),
+            scheduledByHabit,
+          }),
+        }))
+        .filter(({ window }) => window.target > 0),
+    [lifeAspects, habits, scheduledByHabit]
+  );
+};

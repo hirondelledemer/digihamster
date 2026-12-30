@@ -4,12 +4,13 @@ import { HabitStatus, HabitWindow } from "@/app/utils/habits/habit-progress";
 export const progressTestId = "HabitProgress-testid";
 
 /**
- * Done, committed and gap in one bar.
+ * Done, committed and gap in one bar, for a single habit or for a whole life
+ * aspect read as one window.
  *
  * The solid part is what actually happened; the striped part is only
- * scheduled. Keeping them visually distinct is the whole point - a habit that
- * reads 25% with the rest of the bar striped needs no reaction, and the same
- * 25% with the rest left empty does.
+ * scheduled. Keeping them visually distinct is the whole point - 25% with the
+ * rest of the bar striped needs no reaction, and the same 25% with the rest
+ * left empty does.
  */
 const STATUS_LABEL: { [key in HabitStatus]: string } = {
   on_track: "on track",
