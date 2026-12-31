@@ -129,6 +129,17 @@ export interface EntityView {
    */
   asChild?: RelationshipEntityType[];
   /**
+   * Types this one can be linked to and deliberately never shows, in any
+   * panel, root or not. The edge is real and reads perfectly well from the
+   * far end - it just does not earn space from this one.
+   *
+   * Named rather than quietly left out so the reconciliation against EDGES
+   * stays total: every linkable type is either placed in a panel or listed
+   * here, and a new edge still has to be decided about rather than falling
+   * through the gap.
+   */
+  hidden?: RelationshipEntityType[];
+  /**
    * Whether this entity draws neighbours underneath itself when it is not the
    * root. The rest stop at their own card plus the row of hint icons, so
    * walking into one would build a subtree nothing renders.
@@ -183,10 +194,12 @@ export const VIEWS: Record<RelationshipEntityType, EntityView> = {
       RelationshipEntityType.Project,
       RelationshipEntityType.Attachment,
     ],
-    // added: a project is `at` a place like everything else is - without
-    // these two the link could be made and never shown from this end
-    secondary: [
-      RelationshipEntityType.Person,
+    secondary: [RelationshipEntityType.Person],
+    // a project is `at` a place, and the link is worth having - but it reads
+    // from the place's end, where it answers "what could I do here". From
+    // this end it is the one piece of context a project never needed: you do
+    // not look a project up to find out where it happens.
+    hidden: [
       RelationshipEntityType.Location,
       RelationshipEntityType.TimeSpace,
     ],
@@ -338,13 +351,21 @@ export const viewTypes = (
     ? VIEWS[entityType][priority]
     : [...VIEWS[entityType].primary, ...VIEWS[entityType].secondary];
 
-/** whether a neighbour belongs in this entity's panel */
+/**
+ * Whether a neighbour belongs in this entity's panel.
+ *
+ * Without a priority this asks the whole table rather than waving everything
+ * through. That used to be a short-circuit, which was harmless only because
+ * every entity listed every type it could link to - and it is what made a
+ * column you drilled into ignore VIEWS entirely. `hidden` is the first entry
+ * the union leaves out, so the short-circuit had to go for it to mean
+ * anything.
+ */
 export const matchesView = (
   entityType: RelationshipEntityType,
   neighbourType: RelationshipEntityType,
   priority?: "primary" | "secondary",
-): boolean =>
-  !priority || viewTypes(entityType, priority).includes(neighbourType);
+): boolean => viewTypes(entityType, priority).includes(neighbourType);
 
 /** whether a neighbour is worth showing underneath this entity */
 export const isWorthShowingUnder = (

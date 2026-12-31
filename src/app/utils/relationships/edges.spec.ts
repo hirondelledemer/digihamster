@@ -223,10 +223,20 @@ describe("VIEWS agrees with EDGES", () => {
     });
   });
 
-  it.each(allTypes)("%s lists every type it can link to", (type) => {
+  it.each(allTypes)("%s accounts for every type it can link to", (type) => {
     const linkable = allTypes.filter((other) => canRelate(type, other));
+    // a type is accounted for by being placed in a panel or by being named
+    // as deliberately hidden - what this guards against is the third case,
+    // an edge nobody decided about
+    const accounted = [...viewTypes(type), ...(VIEWS[type].hidden ?? [])];
 
-    expect([...viewTypes(type)].sort()).toEqual([...linkable].sort());
+    expect([...accounted].sort()).toEqual([...linkable].sort());
+  });
+
+  it.each(allTypes)("%s does not both show and hide a type", (type) => {
+    const hidden = VIEWS[type].hidden ?? [];
+
+    expect(viewTypes(type).filter((t) => hidden.includes(t))).toEqual([]);
   });
 
   it.each(allTypes)("%s only narrows as a child, never widens", (type) => {

@@ -376,6 +376,45 @@ describe("walk - what a location opens up to", () => {
   });
 });
 
+describe("walk - a project never shows where it happens", () => {
+  const theProject = [
+    rel(1, Type.Project, 1, Type.Location, 9),
+    rel(2, Type.Project, 1, Type.Location, 8),
+    rel(3, Type.Project, 1, Type.TimeSpace, 7),
+    rel(4, Type.Project, 1, Type.Habit, 3),
+    rel(5, Type.Project, 1, Type.Person, 4),
+  ];
+
+  // the column you drill into roots its own tree with no priority, which is
+  // the case the view table used to be waved past entirely
+  it("leaves them out of the column you opened it in", () => {
+    const tree = from({ id: 1, type: Type.Project }, theProject, 1);
+
+    expect(childTypes(tree)).toEqual([Type.Habit, Type.Person]);
+  });
+
+  it("leaves them out from under somebody else too", () => {
+    const tree = from({ id: 9, type: Type.Location }, theProject, 2);
+    const project = tree.children[0];
+
+    expect(project.entity.type).toBe(Type.Project);
+    expect(childTypes(project)).toEqual([Type.Habit, Type.Person]);
+  });
+
+  it("does not hint at them either", () => {
+    const tree = from({ id: 9, type: Type.Location }, theProject, 2);
+
+    expect(tree.children[0].summary).toEqual([Type.Habit, Type.Person]);
+  });
+
+  // the edge is still worth having - it just reads from the far end
+  it("still lists the project under the place", () => {
+    const tree = from({ id: 9, type: Type.Location }, theProject, 1);
+
+    expect(childTypes(tree)).toContain(Type.Project);
+  });
+});
+
 describe("walk - what is already handled drops out of a location", () => {
   const doneTask = (rows: IRelationship[]): WalkContext => ({
     ...context(rows),
