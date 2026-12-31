@@ -13,6 +13,7 @@ import { RelatedEntity } from "../RelatedEntity";
 import { matchesView } from "@/app/utils/relationships/edges";
 import { RelatedEntityVariant } from "../RelatedEntity/RelatedEntity";
 import { TaskStatus } from "@/utils/types/task";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/ui/tooltip";
 
 export const RelatedTask: FC<{
   id: number;
@@ -67,13 +68,20 @@ export const RelatedTask: FC<{
             : "#fff",
         }}
       >
-        <IconCheckbox
-          size={24}
-          color={task.status === TaskStatus.Done ? dimmedColor : color}
-          aria-label={task.title}
-          className="cursor-pointer"
-          onClick={selectEntity}
-        />
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger>
+            <IconCheckbox
+              size={24}
+              color={task.status === TaskStatus.Done ? dimmedColor : color}
+              aria-label={task.title}
+              className="cursor-pointer"
+              onClick={selectEntity}
+            />
+          </TooltipTrigger>
+          <TooltipContent className="w-[200px]" side="right">
+            {task.title}
+          </TooltipContent>
+        </Tooltip>
         {summary.map((type, i) => (
           <EntityTypeIcon key={`${type}-${i}`} type={type} size={16} />
         ))}

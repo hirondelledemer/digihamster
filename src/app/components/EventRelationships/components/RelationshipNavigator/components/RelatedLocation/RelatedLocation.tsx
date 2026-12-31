@@ -16,7 +16,6 @@ import { RelationshipEntityType } from "@/app/utils/types/relationship";
 import { IconMapPin } from "@tabler/icons-react";
 import { FC } from "react";
 import { RelatedEntity } from "../RelatedEntity";
-import { EntityTypeIcon } from "../../../EntityTypeIcon";
 import { RelatedEntityVariant } from "../RelatedEntity/RelatedEntity";
 import { useSetSearchParams } from "@/app/utils/url/search-params";
 import { QUERY_KEYS } from "@/app/utils/url/constants";
@@ -60,10 +59,6 @@ export const RelatedLocation: FC<{
             {location.title}
           </TooltipContent>
         </Tooltip>
-        {variant === "compact" &&
-          summary.map((type, i) => (
-            <EntityTypeIcon key={`${type}-${i}`} type={type} size={16} />
-          ))}
       </div>
     );
   }

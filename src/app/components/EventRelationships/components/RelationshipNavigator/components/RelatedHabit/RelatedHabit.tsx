@@ -39,7 +39,7 @@ export const RelatedHabit: FC<{
   const { eventId, showScheduled, actions } = useEventScheduling(
     RelationshipEntityType.Habit,
     id,
-    parent
+    parent,
   );
 
   const event = useEventById(eventId);
@@ -60,7 +60,7 @@ export const RelatedHabit: FC<{
         className="flex flex-col items-center gap-1 w-[20px]"
         style={{
           border: !!entities.find(
-            (e) => e.id === id && e.type === RelationshipEntityType.Habit
+            (e) => e.id === id && e.type === RelationshipEntityType.Habit,
           )
             ? `1px solid #fff`
             : "",
@@ -68,7 +68,9 @@ export const RelatedHabit: FC<{
       >
         <Tooltip delayDuration={0}>
           <TooltipTrigger>
-            <div onClick={selectEntity}>{icon}</div>
+            <div onClick={selectEntity} className="p-1">
+              {icon}
+            </div>
           </TooltipTrigger>
           <TooltipContent className="w-[200px]" side="right">
             {habit.title}
